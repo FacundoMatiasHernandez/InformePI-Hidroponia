@@ -1,0 +1,57 @@
+\chapter{Diseño y construcción del hardware y de la unidad hidropónica}
+Este capítulo documenta los componentes y su integración física. La descripción inicial recoge los elementos confirmados por el equipo; planos, dimensiones, alimentación y correspondencia de conexiones se completarán con el montaje definitivo.
+
+\section{Estructura física y circuito hidráulico}
+El depósito principal alimenta el caño superior donde se ubica el cultivo. Dos depósitos auxiliares se destinan a los productos de corrección de pH y de nutrientes. La recirculación del depósito principal tiene una bomba dedicada.
+\pendiente{Incorporar vistas, dimensiones, capacidades, recorrido de retorno y fotografías del montaje. Identificar la técnica hidropónica una vez confirmado el circuito.}
+
+\section{Microcontrolador y componentes principales}
+La referencia del firmware consultado es una ESP32-S3. El sensor de luz adoptado para esta versión del informe es GY-49/MAX44009, siguiendo la indicación del equipo de tomar como referencia el firmware \cite{firmware-v3}.
+\pendiente{Precisar modelo de placa, módulos utilizados y características de selección a partir de sus documentos técnicos.}
+
+\section{Sensores interfaces y acondicionamiento}
+La Tabla~\ref{tab:sensores} reúne la instrumentación identificada. El kit buffer para calibrar pH todavía se encuentra en espera.
+\begin{table}[H]
+\centering
+\caption{Instrumentación del prototipo (Fuente: descripción del equipo y firmware de referencia \cite{firmware-v3})}
+\label{tab:sensores}
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}Y@{}}
+\toprule Componente & Función\\\midrule
+HC-SR04, tres unidades & Supervisar nivel del depósito principal y de los dos auxiliares\\
+Sensor resistivo & Alarma por nivel alto en la parte superior del depósito principal\\
+DHT11 & Temperatura y humedad ambiente\\
+DS18B20 & Temperatura del agua; ubicación por documentar\\
+PH-4502C & Canal de pH, pendiente de calibración\\
+Módulo TDS analógico & Canal de TDS, pendiente de calibración y documentación de conversiones\\
+GY-49/MAX44009 & Iluminación\\
+MH-Z19B & CO₂ ambiente\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\pendiente{Completar cantidad de los módulos restantes, ubicación, señales, acondicionamiento y esquema eléctrico. No confundir canales reservados en firmware con sensores instalados.}
+
+\section{Alimentación y protecciones}
+\pendiente{Documentar tensiones y corrientes reales, fuentes, regulación, conexiones de masa y protecciones del montaje. No adoptar automáticamente los valores previstos en la SAT como especificación del equipo terminado.}
+
+\section{Bombas y etapas de potencia}
+La Tabla~\ref{tab:bombas} asigna nombres funcionales propuestos a las cuatro bombas peristálticas. Todavía no se seleccionaron ni adquirieron los productos de dosificación. No existe una bomba dedicada a reponer agua desde una fuente externa en el depósito principal.
+\begin{table}[H]
+\centering
+\caption{Funciones de las bombas (Fuente: descripción del equipo)}
+\label{tab:bombas}
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}Y@{}}
+\toprule Identificación propuesta & Recorrido o función\\\midrule
+B-CULTIVO & Depósito principal hacia el caño de cultivo\\
+B-PH & Depósito auxiliar de pH hacia el depósito principal\\
+B-NUTRIENTES & Depósito de nutrientes hacia el depósito principal\\
+B-MEZCLA & Recirculación del contenido del depósito principal\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\pendiente{Agregar modelo, tensión, caudal, etapa de accionamiento y correspondencia real con cada salida; estos nombres no asignan números de relé.}
+
+\section{Esquemáticos placa y conectores}
+\pendiente{Incorporar esquema vigente, pinout, diseño de la placa de interconexión o PCB y detalle de conectores. Llevar los planos completos al Anexo I.}
+
+\section{Montaje y lista de materiales}
+\pendiente{Describir integración mecánica y eléctrica y presentar materiales y costos con fecha de referencia. Conservar fotografías propias y sus pies de figura.}

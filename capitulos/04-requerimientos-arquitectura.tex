@@ -1,0 +1,59 @@
+\chapter{Requerimientos y arquitectura del sistema}
+Este capítulo delimita el prototipo, organiza sus requerimientos y describe la relación entre depósitos, instrumentación, bombas, procesamiento y supervisión. La descripción corresponde al estado comunicado por el equipo en noviembre de 2026.
+
+\section{Alcance y contexto de uso}
+El sistema comprende un depósito principal y dos depósitos auxiliares destinados a soluciones de corrección de pH y de nutrientes. El agua del depósito principal se impulsa hacia un caño superior donde se ubica el cultivo. Una bomba independiente recircula el contenido del depósito principal para favorecer la mezcla. HydroVision funciona actualmente dentro de la red local.
+
+\section{Requerimientos funcionales y técnicos}
+La Tabla~\ref{tab:requerimientos} organiza una primera versión de los requerimientos. Su estado no equivale a una aceptación experimental.
+\begin{table}[H]
+\centering
+\caption{Requerimientos iniciales del sistema (Fuente: elaboración propia a partir de la SAT y la descripción del equipo)}
+\label{tab:requerimientos}
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule ID & Requerimiento & Situación documentada\\\midrule
+RF-01 & Supervisar el nivel de tres depósitos & Tres HC-SR04 declarados\\
+RF-02 & Advertir nivel alto del depósito principal & Sensor resistivo destinado a alarma\\
+RF-03 & Accionar cuatro bombas & Control manual actual\\
+RF-04 & Supervisar variables desde HydroVision & Disponible en red local\\
+RF-05 & Automatizar la operación & Desarrollo pendiente\\
+RF-06 & Integrar supervisión externa y Cloud & Pendiente\\
+RT-01 & Disponer de mediciones verificadas & Calibración pendiente\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\pendiente{Completar requerimientos, condiciones de operación y criterios cuantitativos de aceptación.}
+
+\section{Variables rangos y criterios de aceptación}
+La instrumentación definida incluye nivel, temperatura y humedad ambiente, temperatura del agua, pH, TDS, iluminación y CO₂. Los sensores todavía no fueron calibrados. No se adoptan como consignas de cultivo los rangos de demostración de versiones previas de la interfaz.
+\pendiente{Definir rangos y tolerancias con sus fuentes y relacionarlos con cada ensayo. Precisar el tratamiento de EC y del flujo mencionado en la SAT.}
+
+\section{Alternativas y justificación de selección}
+\pendiente{Documentar alternativas consideradas y criterios de selección del microcontrolador, sensores, bombas, estructura y plataforma.}
+
+\section{Arquitectura general}
+La Figura~\ref{fig:arquitectura} presenta la organización funcional. Las bombas reciben órdenes manuales; la automatización se encuentra pendiente.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.8cm,box/.style={draw,fill=black!5,align=center,text width=3.6cm,minimum height=1.1cm,font=\small},arr/.style={-{Latex},thick}]
+\node[box] (s) {Instrumentación\\tres depósitos y ambiente};
+\node[box,right=1.4cm of s] (e) {ESP32-S3\\adquisición y accionamiento};
+\node[box,below=of e] (h) {HydroVision\\servidor y navegador en red local};
+\node[box,below=of s] (p) {Interfaz de potencia\\cuatro bombas peristálticas};
+\node[box,below=of h] (o) {Operador\\órdenes manuales};
+\draw[arr] (s) -- (e);
+\draw[arr] (e) -- (p);
+\draw[arr,<->] (e) -- (h);
+\draw[arr,<->] (h) -- (o);
+\end{tikzpicture}
+\caption{Arquitectura funcional actual de referencia (Fuente: elaboración propia)}
+\label{fig:arquitectura}
+\end{figure}
+
+\section{Distribución de funciones y flujos de información}
+La ESP32-S3 concentra la adquisición y el accionamiento de salidas. HydroVision organiza la supervisión y las órdenes del operador dentro de la red local. La relación exacta entre canales físicos, identificadores de software y bombas debe documentarse con la configuración vigente \cite{firmware-v3,hydrovision-documentacion}.
+\pendiente{Agregar el diagrama de secuencia y la correspondencia de cada canal físico con su identificación en la plataforma.}
+
+\section{Modularidad restricciones y tratamiento de fallos}
+La separación entre adquisición, actuación y supervisión permite organizar la documentación y los ensayos por subsistemas. El acceso externo, la automatización y la validación de precisión permanecen abiertos.
+\pendiente{Definir criterios de modularidad y describir el comportamiento realmente implementado ante reinicios, desconexiones y lecturas inválidas.}

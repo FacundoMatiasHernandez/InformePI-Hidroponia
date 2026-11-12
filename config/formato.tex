@@ -1,0 +1,63 @@
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Courier New}
+\usepackage[english,portuguese,spanish,es-tabla,es-lcroman]{babel}
+\usepackage[a4paper,left=3cm,right=2.5cm,top=2.5cm,bottom=2.5cm,asymmetric]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{float,needspace}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,babel}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=numeric,sorting=none,defernumbers=true]{biblatex}
+\addbibresource{bibliografia/fuentes.bib}
+\setlength{\bibitemsep}{0.5\baselineskip}
+\usepackage[hidelinks,unicode,plainpages=false]{hyperref}
+\hypersetup{pdftitle={Arquitectura de control de granja hidropónica vertical modular para Smart City},pdfauthor={Facundo Matías Hernández; Isaac Rodrigo Rodriguez}}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\headheight}{14pt}
+\pagestyle{plain}
+\raggedbottom
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\setlist{nosep,topsep=0.5\baselineskip,leftmargin=*}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% Tres espacios del modelo: separación vertical de tres líneas simples.
+\newlength{\espaciomodelo}
+\setlength{\espaciomodelo}{39pt}
+\titleformat{\chapter}[block]{\normalfont\fontsize{14}{17}\selectfont\bfseries}{\chaptername\ \thechapter}{0.6em}{}
+\titleformat{name=\chapter,numberless}[block]{\normalfont\fontsize{14}{17}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{\espaciomodelo}
+\titleformat{\section}{\normalfont\fontsize{12}{15}\selectfont\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.5\baselineskip}{\espaciomodelo}
+\titleformat{\subsection}{\normalfont\fontsize{12}{15}\selectfont}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{\baselineskip}{\espaciomodelo}
+% Reservar espacio para que cada título permanezca junto al texto siguiente.
+\let\seccionoriginal\section
+\renewcommand{\section}{\Needspace{8\baselineskip}\seccionoriginal}
+\titleformat{\part}[display]{\centering\normalfont\fontsize{14}{18}\selectfont\bfseries}{PARTE\ \thepart}{\espaciomodelo}{}
+\setlength{\textfloatsep}{\espaciomodelo}
+\setlength{\intextsep}{\espaciomodelo}
+\usepackage[font=small,labelfont=bf]{caption}
+\addto\captionsspanish{%
+ \renewcommand{\contentsname}{Índice}%
+ \renewcommand{\listtablename}{Lista de Tablas}%
+ \renewcommand{\listfigurename}{Lista de Figuras}%
+}
+% true: notas editoriales visibles; false: ocultas para la futura versión final.
+\newif\ifborrador
+\borradortrue
+\newcommand{\pendiente}[1]{\ifborrador\par\nobreak\noindent{\color{black!65}\itshape Por completar: #1\par}\fi}
+\newcommand{\apartado}[1]{\chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\campo}[1]{\par\noindent\textbf{#1}\quad\hrulefill\par}

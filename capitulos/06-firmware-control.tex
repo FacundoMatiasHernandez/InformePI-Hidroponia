@@ -1,0 +1,30 @@
+\chapter{Firmware y estrategias de control}
+Este capítulo organiza la adquisición, el accionamiento manual y la comunicación del sistema embebido. Las estrategias automáticas se documentarán como desarrollo pendiente hasta que se implementen y evalúen.
+
+\section{Organización del firmware}
+La referencia local consultada corresponde a \texttt{tesis\_huerta\_j17\_wifi\_v3}, con adquisición y cuatro salidas para bombas \cite{firmware-v3}. La versión efectivamente cargada y su fecha deben quedar asociadas a cada ensayo.
+\pendiente{Agregar estructura de archivos, tareas, diagrama de estados y versión reproducible.}
+
+\section{Muestreo conversión filtrado y calibración}
+Los sensores aún no fueron calibrados. El equipo espera un kit buffer para la calibración de pH; las verificaciones de los restantes canales se documentarán de manera independiente. El sensor resistivo se destina a una alarma de nivel alto y no se utiliza aquí como estimador continuo del volumen del tanque.
+\pendiente{Describir los intervalos y cálculos vigentes y completar los procedimientos y registros de calibración. Diferenciar TDS de cualquier estimación de EC.}
+
+\section{Estados y modos de operación}
+El modo de operación confirmado es manual. Las cuatro bombas cumplen las funciones descritas en la Tabla~\ref{tab:bombas}. No se presenta todavía un modo automático como implementado.
+\pendiente{Documentar arranque, espera, órdenes, parada y confirmación de estado en el firmware vigente.}
+
+\section{Algoritmos y reglas de actuación}
+La documentación de referencia contempla accionamiento por pulsos o continuo y un enclavamiento entre salidas \cite{firmware-v3}. Esas funciones deben contrastarse con la instalación antes de describir sus ensayos.
+\pendiente{Explicar primero el accionamiento manual real. Desarrollar después las reglas automáticas, sus parámetros, secuencias de dosificación y mezcla y criterios de aceptación.}
+
+\section{Estrategias de uso de agua y energía}
+La recirculación para mezcla dispone de una bomba dedicada. No se cuenta todavía con una evaluación cuantitativa del consumo ni con evidencia para atribuir un ahorro al prototipo.
+\pendiente{Definir la estrategia y una referencia de comparación para evaluar agua y energía, en correspondencia con los objetivos de la SAT.}
+
+\section{Comunicación reconexión y órdenes}
+La ESP32-S3 y HydroVision se comunican en la red local. El informe describirá por separado el envío de lecturas y la recepción o confirmación de órdenes.
+\pendiente{Documentar intercambio de mensajes, tiempos, manejo de duplicados y comportamiento ante pérdida de enlace según el código vigente.}
+
+\section{Alarmas y respuesta ante fallos}
+El sensor resistivo superior se destina exclusivamente a una alarma de nivel alto; no se le atribuye una parada automática de bombas. La activación y visualización deben quedar respaldadas por una prueba funcional.
+\pendiente{Precisar las condiciones de alarma, su confirmación y el comportamiento ante fallo de sensor, ausencia de datos y reinicio.}

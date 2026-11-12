@@ -1,0 +1,18 @@
+# Registro de asistencia de inteligencia artificial
+
+Fecha: 12 de noviembre de 2026. Herramienta: ChatGPT/Codex de OpenAI. No se consigna un identificador de modelo que los autores no hayan verificado.
+
+Consultas del usuario que originaron esta intervención:
+
+1. Organizar y redactar el informe de Proyecto Integrador en Ingeniería Electrónica sobre una huerta hidropónica, siguiendo el manual y la SAT, con un flujo de trabajo en LaTeX y colaboración remota.
+2. Incorporar tres HC-SR04 para los depósitos principal, de solución de pH y de nutrientes; un sensor resistivo superior como alarma; cuatro bombas con funciones de cultivo, pH, nutrientes y mezcla; y los sensores de las imágenes.
+3. Tomar el sensor de luz del firmware, registrar control manual con automatización futura, alarma sin parada de bombas, ausencia de calibración por espera del kit buffer y productos todavía no adquiridos.
+4. «ok quiero que organicemos como si fuera el proyecto integradoe n latex, luego iremos y mejorando los distintos segmentos».
+
+Apartados afectados: configuración y estructura LaTeX; Introducción y transcripción de objetivos de la SAT; resúmenes español, inglés y portugués; borradores descriptivos de arquitectura, hardware, firmware y supervisión; pautas de desarrollo para teoría, validación, modelo experimental, Resultados, Conclusiones y anexos; tablas de organización y diagrama funcional.
+
+No se generaron mediciones ni se ejecutaron ensayos sobre el prototipo en esta intervención. Las notas visibles «Por completar» distinguen el material pendiente. Los autores deberán revisar los textos y actualizar este registro a medida que se modifiquen los apartados. La referencia correspondiente está incluida en `bibliografia/fuentes.bib`.
+
+## Preparación del repositorio compartido
+
+El 12 de noviembre de 2026 se utilizó asistencia de ChatGPT/Codex para preparar el repositorio privado y redactar AGENTS.md, CONTEXTO.md, README.md, COLABORACION.md, INICIO_COMPANERO.md, PENDIENTES.md y el script de compilación. Solicitud: preparar el repositorio para trabajar en conjunto desde cuentas diferentes. No se modificaron mediciones ni resultados del informe.

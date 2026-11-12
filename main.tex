@@ -1,0 +1,72 @@
+% Documento principal. Compilar con XeLaTeX y Biber.
+\documentclass[11pt,a4paper,twoside,openany]{report}
+\input{config/formato}
+\input{config/datos}
+
+\begin{document}
+\pagenumbering{roman}
+\input{preliminares/portada}
+% La portada cuenta como i; el reverso queda en blanco según el modelo.
+\clearpage\thispagestyle{empty}\null\clearpage
+\input{preliminares/tribunal}
+\input{preliminares/conformidad-director}
+\input{preliminares/dedicatoria}
+\input{preliminares/agradecimientos}
+\input{preliminares/resumen}
+\input{preliminares/abstract}
+\input{preliminares/resumo}
+\begin{spacing}{1.2}
+\tableofcontents
+\end{spacing}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Lista de Tablas}
+\listoftables
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Lista de Figuras}
+\listoffigures
+\input{preliminares/simbolos}
+
+\clearpage\pagenumbering{arabic}
+\input{capitulos/01-introduccion}
+
+\part{MARCO TEÓRICO}
+\label{part:teorico-inicio}
+\input{capitulos/02-estado-del-arte}
+\input{capitulos/03-fundamentos}
+
+\part{MARCO METODOLÓGICO}
+\label{part:metodologico-inicio}
+\input{capitulos/04-requerimientos-arquitectura}
+\input{capitulos/05-hardware}
+\input{capitulos/06-firmware-control}
+\input{capitulos/07-supervision-iot}
+\input{capitulos/08-validacion}
+\input{capitulos/09-modelo-experimental}
+
+\part{RESULTADOS Y CONCLUSIONES}
+\input{cierre/resultados}
+\input{cierre/conclusiones}
+\label{part:conclusiones-fin}
+
+\apartado{Bibliografía}
+\begin{singlespace}
+\pendiente{Incorporar únicamente libros con ISBN realmente consultados. Marcar sus entradas en fuentes.bib con la palabra clave libro-isbn.}
+\printbibliography[heading=none,keyword=libro-isbn]
+\end{singlespace}
+
+\apartado{Referencias}
+\begin{singlespace}
+\noindent Las referencias siguientes identifican la SAT, el manual, la documentación interna utilizada y la asistencia de IA. La revisión bibliográfica técnica se completará durante la redacción.
+\nocite{manual-pi,sat-pi,firmware-v3,hydrovision-documentacion,asistencia-ia}
+\printbibliography[heading=none,notkeyword=libro-isbn]
+\end{singlespace}
+
+\appendix
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\chaptername}{Anexo}
+\input{anexos/01-esquematicos-planos}
+\input{anexos/02-componentes}
+\input{anexos/03-firmware}
+\input{anexos/04-api-configuracion}
+\input{anexos/05-ensayos}
+\input{anexos/06-costos-calculos}
+\input{anexos/catedra}
+\end{document}
