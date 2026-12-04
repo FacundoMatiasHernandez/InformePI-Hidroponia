@@ -16,3 +16,7 @@ No se generaron mediciones ni se ejecutaron ensayos sobre el prototipo en esta i
 ## Preparación del repositorio compartido
 
 El 12 de noviembre de 2026 se utilizó asistencia de ChatGPT/Codex para preparar el repositorio privado y redactar AGENTS.md, CONTEXTO.md, README.md, COLABORACION.md, INICIO_COMPANERO.md, PENDIENTES.md y el script de compilación. Solicitud: preparar el repositorio para trabajar en conjunto desde cuentas diferentes. No se modificaron mediciones ni resultados del informe.
+
+## Relevamiento de cierre
+
+El 4 de diciembre de 2026 se utilizó ChatGPT/Codex para relevar la información, los ensayos y la redacción que faltan para finalizar el informe. Se comparó el borrador LaTeX con el manual, los objetivos de la SAT y los antecedentes técnicos y registros locales. Se preparó la matriz y el plan de ensayos de `PENDIENTES.md` y se precisó el estado del sensor resistivo en `CONTEXTO.md`. Las prioridades son una propuesta de planificación. Los ensayos y las mediciones citados corresponden a evidencia previa.

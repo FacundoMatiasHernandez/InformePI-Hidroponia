@@ -34,7 +34,7 @@ Instrumentación adicional: DHT11, DS18B20, módulo PH-4502C, módulo TDS analó
 
 - Las bombas se controlan manualmente. La automatización se realizará posteriormente.
 - HydroVision funciona dentro de la red local; todavía no tiene acceso desde redes externas ni integración Cloud acreditada.
-- Los sensores aún no se calibraron. Se espera un kit buffer para pH. La calibración o verificación de los demás canales se debe documentar por separado.
+- El último estado comunicado deja pendiente la calibración de pH y TDS. El relevamiento del 4 de diciembre encontró referencias eléctricas en seco y mojado del sensor resistivo, con una comprobación intermedia fallida como estimador lineal. Falta validar la alarma en el depósito y registrar la verificación de los demás canales. Ver [PENDIENTES.md](PENDIENTES.md).
 - Los productos de corrección de pH y de nutrientes todavía no fueron seleccionados ni adquiridos.
 - No hay datos aportados suficientes para afirmar precisión de medición, ahorro de agua o energía, regulación química o validación integral de cultivo.
 - No se confirmó el alcance actual de los ensayos realizados en la huerta real, con o sin cultivo.
