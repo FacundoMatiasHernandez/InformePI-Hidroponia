@@ -2,7 +2,7 @@
 Este capítulo describe la adquisición, el accionamiento manual y la comunicación del sistema embebido. También presenta la estrategia automática propuesta.
 
 \section{Organización del firmware}
-El J17 pasó de la salida serie al diagnóstico por conteos ADC y milivoltios. Luego incorporó el envío de lecturas por Wi-Fi. La revisión J17 Wi-Fi v3 añadió una cuarta salida para bombas \cite{informe-hydrovision-v11,firmware-v3}. El Anexo~\ref{anexo:pcb} relaciona las salidas del código con los conectores de la revisión de placa documentada.
+El J17 pasó de la salida serie al diagnóstico por conteos ADC y milivoltios. Luego incorporó el envío de lecturas por Wi-Fi. La revisión J17 Wi-Fi v3 añadió una cuarta salida para bombas \cite{firmware-v3,bitacora-desarrollo}. El Anexo~\ref{anexo:pcb} relaciona las salidas del código con los conectores de la revisión de placa documentada.
 
 \section{Muestreo conversión filtrado y calibración}
 Los períodos nominales de adquisición son 1~s para los niveles, 2~s para iluminancia, 5~s para temperatura y humedad ambiente, y 10~s para CO₂ y las variables del agua. La publicación Wi-Fi se programa cada 2~s y reenvía el último valor disponible de cada canal. El número de reportes recibidos puede superar el número de adquisiciones nuevas \cite{firmware-v3}.
@@ -14,9 +14,42 @@ El firmware arranca con las salidas apagadas. En modo manual, el operador puede 
 \pendiente{Confirmar en banco el tiempo de corte y la respuesta física de las cuatro bombas. Vincular cada salida de software con la función hidráulica correspondiente.}
 
 \section{Algoritmos y reglas de actuación}
-Para automatizar la operación se propone una lógica local en la ESP32 con estados de arranque, espera manual, operación automática y falla. La secuencia de dosificación propuesta aplica un pulso acotado, realiza la mezcla y espera una nueva medición válida antes de decidir otra acción. Requiere calibrar pH y TDS, contrastar EC, identificar los productos, caracterizar el volumen por pulso y definir límites de actuación. Ante una lectura inválida o una falla crítica, se propone inhibir la actuación automática afectada y registrar el evento. El retorno a la operación requiere verificar las condiciones y rearmar el sistema \cite{informe-hydrovision-v11}.
+Este apartado presenta la estrategia automática propuesta. No está implementada en J17 Wi-Fi v3, cuyo único modo de operación es el manual. Los parámetros marcados como pendientes se fijarán con los ensayos del Capítulo~\ref{cap:validacion}.
 
-Una futura protección por nivel bajo de la bomba de cultivo utilizaría la distancia ultrasónica del depósito principal, previa validación de su montaje y de sus umbrales. El sensor resistivo superior conserva su función de aviso por nivel alto. La propuesta prevé reposición manual de agua porque el depósito no cuenta con una bomba de alimentación. Los protocolos pendientes se detallan en el Anexo~\ref{anexo:ensayos}.
+\subsection{Principio de diseño}
+La lógica automática se ejecutaría en la ESP32-S3. HydroVision quedaría como supervisión: muestra el estado, solicita los cambios de modo, ajusta parámetros y registra eventos, pero no actúa como reloj de seguridad. Así, una caída del enlace Wi-Fi o de la computadora no desactiva las protecciones locales. Mientras el enlace está caído no hay registro ni aviso en el tablero. La conservación de los eventos y su envío al reconectar se especificarán y verificarán en E-05.
+
+\subsection{Modos de operación}
+Se proponen cuatro estados para el controlador:
+\begin{itemize}
+\item \textbf{Arranque.} Al encender o reiniciar, las salidas quedan apagadas porque el nivel de apagado se carga antes de habilitar cada pin, como ya hace v3. Luego el controlador pasa a manual. El último modo usado se guarda como preferencia, sin habilitar salidas.
+\item \textbf{Manual.} Es el modo disponible en v3: pulsos de 1 a 10~s o encendido continuo, con parada individual o general.
+\item \textbf{Automático.} Se habilita con un rearme explícito del operador, también después de un reinicio, y solo si los sensores que gobiernan las reglas entregan lecturas válidas.
+\item \textbf{Falla.} Se activa si una entrada que gobierna una salida de mando queda inválida durante más de un tiempo de confirmación \(T_f\) o si una bomba supera su tiempo máximo de encendido. El sensor resistivo superior no gobierna salidas, por lo que su indisponibilidad no lleva a este estado. Todas las salidas se apagan y el evento se registra. Para salir, la causa debe haber desaparecido y el operador debe reconocer la falla; el controlador vuelve entonces a manual.
+\end{itemize}
+\pendiente{Fijar \(T_f\), único para todas las reglas, antes de los ensayos E-06.}
+
+\subsection{Reglas por bomba}
+Las reglas respetan la configuración hidráulica de la Tabla~\ref{tab:bombas}: tres depósitos, sensor resistivo superior solo como aviso y reposición manual de agua.
+\begin{itemize}
+\item \textbf{B-CULTIVO.} Alterna un tiempo de marcha \(t_{on}\) y uno de pausa \(t_{off}\). Se inhibe si la distancia ultrasónica del depósito principal supera un máximo \(d_{\max}\), que corresponde a nivel bajo, o si esa lectura es inválida o está vencida.
+\item \textbf{Nivel bajo del depósito principal.} Genera un aviso con histéresis: se activa cuando la distancia supera \(d_{alta}\) y se libera cuando baja de \(d_{baja}\). La reposición es manual. Los canales ultrasónicos mostraron lecturas inválidas y dispersas en las ventanas registradas (Anexo~\ref{anexo:ensayos}), por lo que se evaluará en E-01 la mediana móvil de cinco reportes como filtro candidato, descartando los ecos inválidos. Su retardo y su validez en el canal del depósito siguen pendientes.
+\item \textbf{Aviso de nivel alto.} Según la descripción del montaje del equipo, el sensor resistivo superior se usa como detector de dos estados. En banco entregó de 0 a 53 cuentas en seco y más de 2100 con agua, de modo que un umbral intermedio separa ambos estados; 1084,5 cuentas es una frontera exploratoria. El aviso no detiene bombas. Si la sonda se desconecta o su lectura deja de ser válida, el tablero debe indicar que el aviso no está disponible. Su posición, su comportamiento y su restablecimiento se registrarán en E-02.
+\item \textbf{B-PH y B-NUTRIENTES.} La dosificación queda deshabilitada mientras pH y TDS no estén calibrados y los productos no estén definidos. La regla prevista aplica un pulso de duración fija, activa B-MEZCLA durante un tiempo de mezcla, espera una nueva medición válida y recién entonces decide otro pulso, con banda muerta y un máximo de pulsos por hora. El volumen de cada pulso se calcula con el caudal \(q\) y el intercepto del ajuste \(V_0\) que E-03 estima para cada bomba a partir del volumen descargado.
+\item \textbf{B-MEZCLA.} Se activa después de cada dosificación y con la misma protección por nivel bajo que B-CULTIVO.
+\end{itemize}
+\pendiente{Fijar \(t_{on}\), \(t_{off}\), \(d_{\max}\), \(d_{alta}\), \(d_{baja}\), el canal ultrasónico del depósito principal, el criterio de eco válido, la caducidad de la lectura y el umbral, la demora y el rearme del aviso alto.}
+
+El 16 de agosto se ensayó en banco una lógica de conmutación de relés por iluminancia con histéresis: encendido desde 500~lx y apagado hasta 400~lx. El equipo informó que funcionó, pero el registro no conserva los valores de iluminancia en las transiciones ni el estado de las cargas \cite{bitacora-desarrollo}. En v3 las cuatro salidas quedaron asignadas a bombas, por lo que la iluminación no forma parte de esta configuración.
+
+\subsection{Protecciones}
+\begin{itemize}
+\item \textbf{Enclavamiento.} Como en v3, solo una salida puede estar activa. Habilitar dos a la vez exige verificar antes cargas, fuentes, corriente y retornos.
+\item \textbf{Tiempo máximo de encendido} por salida y por hora.
+\item \textbf{Pérdida del servidor.} En manual se conserva el corte local de v3 a los 30~s. En automático se debe fijar qué salida puede seguir sin enlace, con qué protecciones locales y durante cuánto tiempo.
+\item \textbf{Lectura inválida.} Ante una lectura inválida de una entrada que gobierna una salida, la regla afectada inhibe esa salida de inmediato, sin cambiar el modo. Si la invalidez persiste más de \(T_f\), el controlador pasa globalmente a falla. La indisponibilidad del sensor resistivo superior solo genera un aviso.
+\end{itemize}
+\pendiente{Fijar los tiempos máximos de encendido y la política en automático ante pérdida de enlace; verificarla en E-05.}
 
 \section{Estrategias de uso de agua y energía}
 La recirculación para mezcla dispone de una bomba dedicada.

@@ -8,14 +8,14 @@ La Figura~\ref{fig:hydrovision-local-anexo} muestra los dos flujos que llegan al
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=.20\textheight,keepaspectratio]{anexos/figuras-hydrovision/arquitectura.jpg}
-\caption[Arquitectura local de HydroVision]{Flujo de telemetría, órdenes e imágenes en HydroVision local (Fuente: documentación del equipo \cite{informe-hydrovision-v11})}
+\caption[Arquitectura local de HydroVision]{Flujo de telemetría, órdenes e imágenes en HydroVision local (Fuente: documentación del equipo \cite{hydrovision-documentacion})}
 \label{fig:hydrovision-local-anexo}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=.34\textheight,keepaspectratio]{anexos/figuras-hydrovision/operador.jpg}
-\caption[Tablero de HydroVision con datos simulados]{Tablero de operación reproducido con datos simulados (Fuente: documentación del equipo \cite{informe-hydrovision-v11})}
+\caption[Tablero de HydroVision con datos simulados]{Tablero de operación reproducido con datos simulados (Fuente: documentación del equipo \cite{hydrovision-documentacion})}
 \label{fig:hydrovision-operador}
 \end{figure}
 
@@ -33,10 +33,53 @@ GET & /api/bootstrap & Entregar estado inicial e histórico reciente a la interf
 GET & /api/stream & Enviar actualizaciones mediante SSE.\\
 POST & /api/control/actuator & Registrar una orden manual para una salida.\\
 POST & /api/control/stop-all & Solicitar el apagado de las salidas habilitadas.\\
+GET & /api/control/access & Informar si la pantalla está habilitada para el control.\\
+POST & /api/control/login & Abrir una sesión de control desde otro equipo de la red.\\
+GET & /api/camera/stream & Entregar el video MJPEG de la ESP32-CAM.\\
+GET & /api/camera/capture & Entregar una foto JPEG de la ESP32-CAM.\\
+POST & /api/plant-vision/capture & Tomar la ráfaga de tres fotos para el análisis visual.\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \section{Configuración reproducible}
-\pendiente{Incluir un ejemplo de lote JSON con datos ficticios y documentar paquetes, versiones y configuración de arranque sin datos privados de la instalación.}
+La Figura~\ref{fig:lote-json} muestra la estructura del lote que publica la ESP32-S3 y de la respuesta del servidor, con valores ficticios. El lote real incluye todas las lecturas: ambiente, agua, pH, TDS, EC estimada, nivel resistivo y cinco distancias ultrasónicas. También incluye el estado de las cuatro salidas. La dirección IP del ejemplo pertenece a un rango reservado para documentación \cite{firmware-v3,hydrovision-documentacion}.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.94\linewidth}
+\footnotesize
+\begin{verbatim}
+POST /api/ingest/batch            (encabezado X-Ingest-Token)
+{"source": "esp32-wifi", "firmwareProfile": "tesis-huerta-j17",
+ "firmwareBuild": "tesis-huerta-j17-wifi-v3", "fullSnapshot": true,
+ "device": {"id": "huerta-j17", "bootId": "3f9a1c72", "sequence": 125,
+            "protocol": 1, "capability": "four-timed-continuous-pumps-v3",
+            "ip": "192.0.2.10"},
+ "readings": [
+   {"sensorId": "air-temperature", "value": 24.5},
+   {"sensorId": "water-tds", "value": 410, "calibration": "pending",
+    "note": "Lectura TDS con calibracion pendiente.",
+    "diagnostic": {"pin": 2, "raw": 1200, "millivolts": 1010}},
+   {"sensorId": "distance-4", "value": null, "status": "error",
+    "note": "Sin eco"}],
+ "actuators": [
+   {"id": "relay-39", "pin": 39, "active": false, "runMode": "pulse",
+    "durationMs": 0, "mode": "manual", "result": "none",
+    "commandId": null}]}
+
+Respuesta del servidor con una orden pendiente:
+{"ok": true, "dataMode": "esp32-wifi",
+ "control": {"deviceId": "huerta-j17", "bootId": "3f9a1c72",
+   "sequence": 125, "controlLeaseMs": 30000,
+   "commands": [{"id": "relay-39", "commandId": "<identificador>",
+     "mode": "manual", "active": true, "runMode": "pulse",
+     "durationMs": 5000, "expiresInMs": 14200}]}}
+\end{verbatim}
+\end{minipage}
+\caption[Lote de telemetría y respuesta con una orden]{Lote de telemetría abreviado y respuesta con una orden de pulso, con valores ficticios (Fuente: elaboración propia a partir del firmware J17 Wi-Fi v3 y del código del servidor \cite{firmware-v3,hydrovision-documentacion})}
+\label{fig:lote-json}
+\end{figure}
+
+El servidor requiere Node.js 24 o posterior y no instala paquetes adicionales. Con la Wi-Fi como fuente se inicia con \texttt{npm run start:wifi}, que carga \texttt{.env.wifi.local} y, si existe, \texttt{.env.camera.local}. El puente USB se inicia con \texttt{npm run start:usb}. Las pruebas automáticas se ejecutan con \texttt{node --test --test-concurrency=1 tests/*.test.js} (Anexo~\ref{anexo:ensayos}). El firmware J17 Wi-Fi v3 se compila con el núcleo esp32:esp32 3.3.8 para ESP32-S3 con 16~MB de memoria flash. Usa las bibliotecas DHT sensor library 1.4.7, Adafruit Unified Sensor 1.1.15, MH-Z19 1.5.4, OneWire 2.3.8 y DallasTemperature 4.0.6 \cite{hydrovision-documentacion,firmware-v3}.
 \endgroup

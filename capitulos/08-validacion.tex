@@ -1,12 +1,13 @@
 \chapter{Integración y procedimiento de validación}
+\label{cap:validacion}
 Este capítulo distingue las pruebas efectuadas en banco de las requeridas sobre la unidad hidropónica. Los registros disponibles y las planillas de verificación se organizan por fecha y montaje en el Anexo~\ref{anexo:ensayos}.
 
 \section{Integración y versión del prototipo}
-La evidencia disponible incluye el J17 multisensor con salida serie del 16 de agosto, el ensayo resistivo en GPIO3 del 10 de noviembre y la adquisición local con J17 Wi-Fi v3 del 11 de noviembre de 2026. Para cada ensayo se conserva la información disponible del montaje. El protocolo de aceptación debe registrar además responsables, revisión física, canales conectados, instrumentos y condiciones \cite{informe-hydrovision-v11,bitacora-hydrovision}.
+La evidencia disponible incluye el J17 multisensor con salida serie del 16 de agosto, el ensayo resistivo en GPIO3 del 10 de noviembre y la adquisición local con J17 Wi-Fi v3 del 11 de noviembre de 2026. Para cada ensayo se conserva la información disponible del montaje. El protocolo de aceptación debe registrar además responsables, revisión física, canales conectados, instrumentos y condiciones \cite{bitacora-hydrovision,bitacora-desarrollo}.
 
 \section{Plan de ensayos y criterios de aceptación}
 La Tabla~\ref{tab:ensayos} identifica los ensayos principales. El Anexo~\ref{anexo:ensayos} desarrolla los procedimientos para bombas, sensores, fallas de comunicación y corrida integrada. Los criterios cuantitativos de aceptación se deben fijar antes de la prueba.
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Organización preliminar de ensayos (Fuente: elaboración propia)}
 \label{tab:ensayos}
@@ -14,10 +15,12 @@ La Tabla~\ref{tab:ensayos} identifica los ensayos principales. El Anexo~\ref{ane
 \toprule Ensayo & Objeto & Evidencia prevista\\\midrule
 E-01 & Nivel de los tres depósitos & Comparación con referencias físicas\\
 E-02 & Alarma por nivel alto & Registro de condición y aviso\\
-E-03 & Accionamiento manual & Orden, estado y respuesta física\\
+E-03 & Accionamiento y caudal de las cuatro bombas & Orden, estado, respuesta física y volumen descargado. Caudal \(q\) e intercepto \(V_0\) estimados con el ajuste\\
 E-04 & Calibración de pH y TDS & Patrones, procedimiento y datos\\
 E-05 & Comunicación e histórico & Secuencia de lecturas y eventos\\
-E-06 & Automatización futura & Respuesta respecto de consignas\\
+E-06 & Reglas automáticas y protecciones & Respuesta, corte por nivel bajo, falla de sensor y rearme\\
+E-07 & Temperatura y humedad ambiente, temperatura del agua, luz y CO₂ & Lecturas emparejadas con referencias disponibles, desviación y límites. Sin referencia adecuada, registro funcional\\
+E-08 & Corrida integrada con registro continuo & Duración por definir con el régimen de operación. Reinicios, reportes, ciclos, eventos e incidencias\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -29,6 +32,14 @@ La calibración está pendiente. El kit buffer de pH todavía no se recibió. No
 \pendiente{Completar procedimientos por canal, repeticiones y resultados de calibración cuando se ejecuten.}
 \section{Pruebas de bombas control y fallos}
 Para las bombas se registrarán por separado orden, estado informado, actuación eléctrica y volumen de agua entregado. La respuesta ante pérdida de enlace se mide con carga y se coteja con el tiempo de corte del firmware. La alarma superior se ensaya en el depósito y su resultado se vincula con el ascenso del agua y el aviso observado.
+
+En E-03 se caracteriza cada bomba con pulsos de 2, 5 y 10~s, tres repeticiones de cada uno, con el líquido que mueve o con agua. El volumen se mide con probeta o por pesada; con agua, 1~g equivale aproximadamente a 1~mL, y con otro líquido la masa se divide por su densidad. Los volúmenes se ajustan con la recta
+\begin{equation}
+V = q\,t + V_0,
+\end{equation}
+donde la pendiente \(q\) estima el caudal en mL/s y el intercepto del ajuste \(V_0\), en mL, el volumen que se pierde o se gana al arrancar y detenerse. El ajuste vale para la bomba, el líquido y el montaje ensayados, dentro del intervalo de 2 a 10~s: un pulso de 1~s es una extrapolación y el caudal en marcha continua requiere su propia comprobación. Se registran líquido, manguera, altura, cebado, confirmación del pulso, tara, masa neta y densidad usada. Se informan la dispersión por duración y los residuos del ajuste junto con sus criterios de aceptación. Con \(q\) y \(V_0\), el mando por tiempo de HydroVision puede expresarse como volumen estimado por pulso, que es la magnitud que necesita la dosificación del Capítulo~6.
+
+Las verificaciones de las reglas automáticas se ejecutan primero sin cargas y después con las bombas conectadas: vaciado gradual del depósito principal frente a una regla (E-01), inhibición de B-CULTIVO y B-MEZCLA por nivel bajo, desconexión eléctrica del sensor resistivo superior (E-02), desconexión del ultrasónico que gobierna la regla, con el tiempo hasta el apagado de la salida y hasta el cambio de estado (E-06), pérdida de router y de servidor en automático, registrando qué eventos se conservan, cuáles llegan al tablero al reconectar y cuáles se pierden (E-05), y una corrida continua con registro (E-08). E-01 aporta el error frente a la referencia, E-03 la caracterización de volumen y E-06 la respuesta funcional de las protecciones.
 \section{Conectividad supervisión histórico y cámara}
 La prueba Wi-Fi utiliza el histórico local para medir el intervalo entre reportes y distinguir datos recibidos de lecturas inválidas. La prueba visual de banco empleó ráfagas de patrones en tableta con condiciones registradas (Tabla~\ref{tab:vision-tableta}). La reconexión, una corrida prolongada y el acceso externo requieren ensayos propios \cite{bitacora-hydrovision,validacion-vision}.
 \section{Ensayos en la unidad hidropónica y uso de recursos}

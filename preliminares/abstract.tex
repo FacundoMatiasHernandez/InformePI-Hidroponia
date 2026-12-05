@@ -2,9 +2,9 @@
 \begin{otherlanguage}{english}
 This project addresses the design and development of a control architecture for a modular vertical hydroponic farm intended for smart city applications. The platform uses an ESP32-S3 microcontroller and the HydroVision web application to integrate system data acquisition and pump operation.
 
-The prototype comprises a main reservoir and two auxiliary reservoirs intended for pH adjustment and nutrient solutions. Three HC-SR04 sensors monitor their levels, while a resistive sensor near the top of the main reservoir is intended to trigger a high-level alarm. The instrumentation includes ambient temperature and humidity, water temperature, pH, TDS, light and CO₂ sensors. Four peristaltic pumps provide water to the cultivation pipe, transfer pH adjustment and nutrient solutions, and recirculate the main reservoir contents for mixing.
+The prototype comprises a main reservoir and two auxiliary reservoirs intended for pH adjustment and nutrient solutions. Three HC-SR04 sensors are intended to measure their levels, and a resistive sensor near the top of the main reservoir is intended to trigger a high-level alarm. The instrumentation includes ambient temperature and humidity, water temperature, pH, TDS, light and CO₂ sensors. Four peristaltic pumps are intended to supply water to the cultivation pipe, transfer the pH adjustment and nutrient solutions, and recirculate the main reservoir contents for mixing.
 
-An interconnection board was fabricated, and HydroVision received telemetry from the ESP32-S3 over the local network. In bench tests, the resistive sensor distinguished wet and dry states. The pumps are operated manually. Sensor calibration, selection of dosing products, hydraulic validation, automation and external access remain pending.
+An interconnection board was fabricated, and HydroVision received telemetry from the ESP32-S3 over the local network. In bench tests, the resistive sensor distinguished wet and dry states. The pumps are operated manually. Verification of the physical mapping between channels, outputs and reservoirs, sensor calibration, selection of dosing products, hydraulic validation, automation and external access remain pending.
 
 \medskip\noindent\textbf{Thematic area}\par
 \noindent Industrial, Control.\par

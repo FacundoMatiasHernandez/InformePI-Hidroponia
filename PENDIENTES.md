@@ -2,6 +2,19 @@
 
 **Revisión del 5 de diciembre de 2026.** El informe LaTeX incorporó la documentación de la PCB fabricada, el tablero local y los registros de banco disponibles. Restan los ensayos definitivos y las verificaciones detalladas en este relevamiento. Lo principal es documentar el montaje real, validar sensores y bombas, ensayar la huerta integrada y resolver los objetivos de la SAT sobre control automático, nube y uso de recursos. Los estados reflejan la evidencia disponible en ambos repositorios y los registros consultados. Para completar los anexos, recuperar el proyecto KiCad y su paquete de fabricación, el registro serie original del 16 de agosto, el archivo de la segunda ventana Wi-Fi del 11 de noviembre y la salida de las pruebas automáticas. Vincularlos con su revisión, fecha y condiciones antes de programar repeticiones.
 
+## Diferencias localizadas al 5 de diciembre de 2026
+
+Surgen de comparar este informe con el borrador Word v1.1, las revisiones de Codex y los archivos originales. Cada una indica quién la resuelve.
+
+| Tema | Diferencia y evidencia | Resuelve |
+| --- | --- | --- |
+| Sensor resistivo | Montaje declarado: parte superior del depósito principal, solo alarma de nivel alto (este `CONTEXTO.md` y `planificacion/descripcion-del-sistema.md`). Ensayado: solo en banco, el 10/11; distingue seco de mojado y la conversión lineal fue rechazada. Implementado en 679baa5: lectura cruda en GPIO3 e índice relativo en la web, sin alarma. El Word v1.1 lo usaba como protección contra marcha en seco, lo que no corresponde a un sensor superior: quedó descartado. | Facundo e Isaac: confirmar altura de montaje y conexión a GPIO3 en la unidad actual. Implementar la alarma y ensayar E-02. |
+| Ventana Wi-Fi del 11/11 | Resuelta el 5/12 según la revisión 006 de Codex (C21). El Anexo V, Resultados y la referencia `bitacora-hydrovision` usan la ventana de 20:22:58 a 20:24:16 que conserva `runtime-state.json` (SHA-256 `45a492d6…`). La ventana de 17:55:57 a 17:57:15 del resumen de Facundo solo se menciona, porque su archivo original no se localizó. | Facundo: si conserva el archivo de las 17:55 (computadora, fecha y huella), agregarlo; entonces se documentan ambas ventanas en renglones separados. |
+| Hojas del tribunal y del director | `config/formato.tex:58–61` oculta la nota de reserva al desactivar el modo borrador, aunque el texto de ambas hojas es afirmativo (revisión 006 de Codex, C20). | Antes de la versión final: formalizar ambas hojas y cotejarlas con el Manual. Mientras tanto, compilar la copia de trabajo en modo borrador. |
+| Unidad de PCB fotografiada | Las fotos F03 y F12 del Anexo I corresponden a la familia de la revisión del 21/09. No identifican la tanda de fabricación ni vinculan la unidad con las mediciones del 08/11 (H20b). | Facundo e Isaac: confirmar qué unidad se fotografió y cuál se midió. |
+| Rangos de alarma de HydroVision | Los rangos que clasifican lecturas como críticas provienen del tablero de demostración de abril (`server.js`, igual que en 1aa4bb0). No son consignas del cultivo. | Equipo: reemplazarlos por rangos fundados al definir los criterios de E-04 o rotularlos como referencia. |
+| Registro de larga duración | HydroVision guarda 40 muestras por canal, unos 80 s, y reemplaza el archivo en cada ingesta. E-05 y E-08 necesitan exportación o un registrador externo. | Desarrollo antes de E-05. |
+
 ## Evidencia que se puede recuperar
 
 | Evidencia | Qué aporta y qué falta verificar |
@@ -58,7 +71,7 @@ ensayo,fecha_hora,montaje_version,variable,condicion,referencia,lectura,unidad,r
 | 5. Adquisición con sensores | Parcial. Hay ingesta funcional. Verificar todos los canales instalados, en particular pH y el tercer ultrasónico. Cuantificar precisión donde haya referencia. |
 | 6. Control automático | Pendiente. Hay accionamiento manual. Falta implementar y validar la regulación contemplada en el alcance acordado. |
 | 7. Uso de agua y energía | Pendiente de evaluación. Definir la estrategia, su comparación y las mediciones. |
-| 8. Supervisión Cloud | Parcial. Hay supervisión local. Falta integrar y probar desde fuera de la red el acceso a datos actuales e históricos. |
+| 8. Supervisión Cloud | No alcanzado en esta etapa, como figura en Resultados. Hay supervisión local. Falta integrar y probar desde fuera de la red el acceso a datos actuales e históricos. |
 | 9. Desempeño, conexión y precisión | Parcial. Hay pruebas de software y telemetría breve. Faltan ensayos físicos integrados, recuperación y precisión del control. |
 | 10. Impacto potencial y aplicación Smart City | Pendiente de análisis. Fundamentar costo, superficie, consumo, replicabilidad y contexto de uso con datos y fuentes. |
 

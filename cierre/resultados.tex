@@ -2,13 +2,13 @@
 Los resultados disponibles corresponden a la fabricación de una placa, la adquisición de variables en banco, la recepción de telemetría dentro de la red local y la verificación de software y de patrones visuales. Las mediciones y sus condiciones se documentan en los anexos.
 
 \section*{Adquisición actuación y supervisión}
-En siete bloques consecutivos del ensayo serie del 16 de agosto se obtuvieron reportes ambientales, de agua y de distancia. El cálculo de pH produjo valores incompatibles con la solución de ensayo, entre \(-7{,}23\) y \(-6{,}77\). El diagnóstico del 8 de noviembre registró inicialmente 0 cuentas y 0~mV en el canal de pH. En el ensayo Wi-Fi local del 11 de noviembre, la aplicación recibió 40 reportes en 78,1~s. El pH fue inválido en esa ventana y el ADC del canal TDS estuvo saturado, por lo que sus conversiones se conservan como diagnóstico. El canal US3 presentó valores dispersos y reportes inválidos. Cada publicación contiene el último dato de cada canal y la serie caracteriza la recepción de mensajes \cite{informe-hydrovision-v11,bitacora-hydrovision}. Las Tablas~\ref{tab:registro-serie} y~\ref{tab:registro-wifi} conservan el detalle.
+En siete bloques consecutivos del ensayo serie del 16 de agosto se obtuvieron reportes ambientales, de agua y de distancia. El cálculo de pH produjo valores incompatibles con la solución de ensayo, entre \(-7{,}23\) y \(-6{,}77\). El diagnóstico del 8 de noviembre registró inicialmente 0 cuentas y 0~mV en el canal de pH. En la ventana Wi-Fi local del 11 de noviembre, entre las 20:22:58 y las 20:24:16, la aplicación recibió 40 reportes por canal en 78,1~s. En esa ventana el pH fue inválido en los 40 reportes y el ADC del canal TDS permaneció saturado en 4095 cuentas, por lo que las conversiones de TDS y EC se conservan solo como diagnóstico. US2 varió entre 71,3 y 182,4~cm, y US4 y US5 no entregaron ecos válidos. Cada publicación contiene el último dato de cada canal y la serie caracteriza la recepción de mensajes \cite{bitacora-hydrovision,bitacora-desarrollo}. Las Tablas~\ref{tab:registro-serie} y~\ref{tab:registro-wifi} conservan el detalle.
 
 En banco, el sensor resistivo entregó de 0 a 53 cuentas en seco y más de 2100 en las tres series con agua. La mediana a media inmersión fue de 2126 cuentas, frente a 1132 esperadas por interpolación de los extremos. La respuesta observada permite discriminar seco y mojado en ese banco. La medida continua de altura o volumen y la activación del aviso en el montaje definitivo requieren sus propias verificaciones (Tabla~\ref{tab:resistivo-inmersion} y Figura~\ref{fig:resistivo-adc}) \cite{bitacora-hydrovision}.
 
-En una comprobación de noviembre con las bombas sin alimentación, HydroVision recibió de la ESP32 el estado apagado de las cuatro salidas. El ensayo con carga debe verificar giro, caudal, parada y volumen por pulso. Para la PCB fabricada se informaron observaciones puntuales de alrededor de 5,2~V en puertos nominales de 5~V y 3,3~V en el ramal correspondiente. Quedan pendientes la continuidad entre caras y la comprobación de alimentación bajo carga en la unidad fabricada (Anexo~\ref{anexo:pcb}) \cite{informe-hydrovision-v11}.
+En una comprobación de noviembre con las bombas sin alimentación, HydroVision recibió de la ESP32 el estado apagado de las cuatro salidas. El ensayo con carga debe verificar giro, caudal, parada y volumen por pulso. Para la PCB fabricada se informaron observaciones puntuales de alrededor de 5,2~V en puertos nominales de 5~V y 3,3~V en el ramal correspondiente. Quedan pendientes la continuidad entre caras y la comprobación de alimentación bajo carga en la unidad fabricada (Anexo~\ref{anexo:pcb}) \cite{bitacora-desarrollo,pcb-huerta}.
 
-La verificación óptica con patrones en tableta reprodujo la diferencia de color entre los tres casos considerados. Los porcentajes obtenidos fueron 0,0\,\%, 97,8\,\% y 34,6\,\%, frente a 0\,\%, 100\,\% y 35\,\% nominales. El último caso se empleó para ajustar el algoritmo. El Anexo~\ref{anexo:ensayos} consigna el ensayo óptico y los resultados de software. La evaluación del método con hojas reales está pendiente \cite{validacion-vision,informe-hydrovision-v11}.
+La verificación óptica con patrones en tableta reprodujo la diferencia de color entre los tres casos considerados. Los porcentajes obtenidos fueron 0,0\,\%, 97,8\,\% y 34,6\,\%, frente a 0\,\%, 100\,\% y 35\,\% nominales. El último caso se empleó para ajustar el algoritmo, por lo que su resultado no constituye una validación independiente. El Anexo~\ref{anexo:ensayos} consigna el ensayo óptico y los resultados de software. La evaluación del método con hojas reales está pendiente \cite{validacion-vision,hydrovision-documentacion}.
 
 \section*{Agua energía costos y aplicabilidad}
 \pendiente{Separar mediciones propias, estimaciones y datos bibliográficos. Documentar las bases de comparación y las limitaciones.}
@@ -25,14 +25,14 @@ La Tabla~\ref{tab:cumplimiento-sat} contrasta la evidencia disponible con los ob
 \toprule N.º & Estado & Evidencia disponible y cierre requerido\\\midrule
 1 & En curso & Antecedentes identificados. Completar revisión de hidroponía urbana y control IoT.\\
 2 & Parcial & Arquitectura y requerimientos iniciales. Falta contrastar modularidad y costo.\\
-3 & Parcial & Variables y sensores identificados. Falta caracterizar y validar las mediciones.\\
+3 & Parcial & Variables y sensores identificados. pH inválido y TDS saturado en las ventanas registradas, EC estimada sin calibrar y nivel resistivo limitado a seco y mojado en banco. Falta caracterizar y validar las mediciones (E-01, E-04, E-07).\\
 4 & Documentado & ESP32-S3 en la arquitectura, con adquisición y comunicación local probada.\\
-5 & Parcial & Adquisición multisensor probada en banco. Se deben calibrar y validar los canales.\\
-6 & En diseño & Mando manual disponible. Falta implementar y validar el control automático.\\
+5 & Parcial & Adquisición multisensor probada en banco. Se deben calibrar y validar los canales (E-04, E-07).\\
+6 & Parcial & Estrategia automática diseñada y sin implementar. Mando manual implementado; con las bombas sin alimentación, HydroVision recibió el estado apagado de las cuatro salidas. Faltan la actuación con carga (E-03) y la validación del automático (E-06).\\
 7 & Pendiente & Recirculación prevista en el montaje. Falta medir y comparar agua y energía.\\
-8 & Parcial & Supervisión dentro de la LAN e histórico reciente. Faltan integración Cloud y prueba externa.\\
-9 & Parcial & Pruebas iniciales en banco. Quedan por evaluar estabilidad de conexión y precisión de control.\\
-10 & Pendiente & Falta evaluar eficiencia productiva y aplicabilidad urbana con criterios verificables.\\
+8 & No alcanzado en esta etapa & Hay supervisión dentro de la LAN e histórico reciente. No hay integración Cloud ni prueba desde una red externa.\\
+9 & Parcial & Pruebas iniciales en banco. Quedan por evaluar la precisión de medición y de actuación (E-01, E-03, E-06) y la estabilidad de la conexión y del registro (E-05, E-08).\\
+10 & Pendiente & El informe no documenta la evaluación de un ciclo de cultivo. Falta evaluar eficiencia productiva y aplicabilidad urbana con criterios verificables.\\
 \bottomrule
 \end{tabularx}
 \end{table}
