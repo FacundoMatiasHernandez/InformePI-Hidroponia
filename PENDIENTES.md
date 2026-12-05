@@ -2,6 +2,17 @@
 
 **Revisión del 5 de diciembre de 2026.** El informe LaTeX incorporó la documentación de la PCB fabricada, el tablero local y los registros de banco disponibles. Restan los ensayos definitivos y las verificaciones detalladas en este relevamiento. Lo principal es documentar el montaje real, validar sensores y bombas, ensayar la huerta integrada y resolver los objetivos de la SAT sobre control automático, nube y uso de recursos. Los estados reflejan la evidencia disponible en ambos repositorios y los registros consultados. Para completar los anexos, recuperar el proyecto KiCad y su paquete de fabricación, el registro serie original del 16 de agosto, el archivo de la segunda ventana Wi-Fi del 11 de noviembre y la salida de las pruebas automáticas. Vincularlos con su revisión, fecha y condiciones antes de programar repeticiones.
 
+## Diferencias localizadas al 5 de diciembre de 2026
+
+Surgen de comparar este informe con el borrador Word v1.1, las revisiones de Codex y los archivos originales. Cada una indica quién la resuelve.
+
+| Tema | Diferencia y evidencia | Resuelve |
+| --- | --- | --- |
+| Sensor resistivo | Montaje declarado: parte superior del depósito principal, solo alarma de nivel alto (este `CONTEXTO.md` y `planificacion/descripcion-del-sistema.md`). Ensayado: solo en banco, el 10/11; distingue seco de mojado y la conversión lineal fue rechazada. Implementado en 679baa5: lectura cruda en GPIO3 e índice relativo en la web, sin alarma. El Word v1.1 lo usaba como protección contra marcha en seco, lo que no corresponde a un sensor superior: quedó descartado. | Facundo e Isaac: confirmar altura de montaje y conexión a GPIO3 en la unidad actual. Implementar la alarma y ensayar E-02. |
+| Ventana Wi-Fi del 11/11 | El Anexo V y la referencia `bitacora-hydrovision` ubican en `runtime-state.json` la ventana de 17:55:57 a 17:57:15. El archivo de la PC de Isaac (SHA-256 `45a492d6…`), que usaron el Word v1.1 y la revisión de Codex, contiene la de 20:22:58 a 20:24:16, con otros valores. | Facundo: indicar de qué copia salió la ventana de las 17:55 (computadora, fecha y huella del archivo). Luego se unifican la Tabla del Anexo V y Resultados. |
+| Rangos de alarma de HydroVision | Los rangos que clasifican lecturas como críticas provienen del tablero de demostración de abril (`server.js`, igual que en 1aa4bb0). No son consignas del cultivo. | Equipo: reemplazarlos por rangos fundados al definir los criterios de E-04 o rotularlos como referencia. |
+| Registro de larga duración | HydroVision guarda 40 muestras por canal, unos 80 s, y reemplaza el archivo en cada ingesta. E-05 y E-08 necesitan exportación o un registrador externo. | Desarrollo antes de E-05. |
+
 ## Evidencia que se puede recuperar
 
 | Evidencia | Qué aporta y qué falta verificar |
@@ -58,7 +69,7 @@ ensayo,fecha_hora,montaje_version,variable,condicion,referencia,lectura,unidad,r
 | 5. Adquisición con sensores | Parcial. Hay ingesta funcional. Verificar todos los canales instalados, en particular pH y el tercer ultrasónico. Cuantificar precisión donde haya referencia. |
 | 6. Control automático | Pendiente. Hay accionamiento manual. Falta implementar y validar la regulación contemplada en el alcance acordado. |
 | 7. Uso de agua y energía | Pendiente de evaluación. Definir la estrategia, su comparación y las mediciones. |
-| 8. Supervisión Cloud | Parcial. Hay supervisión local. Falta integrar y probar desde fuera de la red el acceso a datos actuales e históricos. |
+| 8. Supervisión Cloud | No alcanzado en esta etapa, como figura en Resultados. Hay supervisión local. Falta integrar y probar desde fuera de la red el acceso a datos actuales e históricos. |
 | 9. Desempeño, conexión y precisión | Parcial. Hay pruebas de software y telemetría breve. Faltan ensayos físicos integrados, recuperación y precisión del control. |
 | 10. Impacto potencial y aplicación Smart City | Pendiente de análisis. Fundamentar costo, superficie, consumo, replicabilidad y contexto de uso con datos y fuentes. |
 

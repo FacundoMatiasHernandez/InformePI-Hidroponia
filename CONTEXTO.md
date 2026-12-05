@@ -1,6 +1,6 @@
 # Contexto común del Proyecto Integrador
 
-Última actualización: 12 de noviembre de 2026. Este archivo reúne las definiciones confirmadas por los estudiantes para que ambas cuentas de ChatGPT/Codex trabajen con el mismo estado del proyecto.
+Última actualización: 5 de diciembre de 2026. Este archivo reúne las definiciones confirmadas por los estudiantes para que ambas cuentas de ChatGPT/Codex trabajen con el mismo estado del proyecto.
 
 ## Identificación
 
@@ -39,10 +39,18 @@ Instrumentación adicional: DHT11, DS18B20, módulo PH-4502C, módulo TDS analó
 - No hay datos aportados suficientes para afirmar precisión de medición, ahorro de agua o energía, regulación química o validación integral de cultivo.
 - No se confirmó el alcance actual de los ensayos realizados en la huerta real, con o sin cultivo.
 - El firmware de referencia conserva cinco canales ultrasónicos definidos, pero los sensores físicos declarados son tres.
+- En la revisión 679baa5 de HydroVision, el firmware J17 Wi-Fi v3 solo adquiere el valor crudo del sensor resistivo en GPIO3. La web lo muestra como índice relativo entre las referencias en seco y mojado, aunque la comprobación a media inmersión rechazó esa conversión. La alarma de nivel alto no está implementada ni en el firmware ni en la web. La protección contra marcha en seco que proponía el borrador Word v1.1 no corresponde a un sensor montado en la parte superior del depósito y quedó descartada (revisión del 5 de diciembre de 2026).
+
+## Decisiones de trabajo del 5 de diciembre de 2026
+
+- Isaac decidió que la versión maestra del informe es el LaTeX de este repositorio. El borrador Word v1.1 queda congelado como antecedente y su contenido se integra aquí después de cotejarlo con los archivos originales.
+- Reparto: Claude (Claude Code) prioriza los capítulos, redacta, integra las correcciones y compila. Codex revisa cada cambio contra la SAT, el manual, el código, las mediciones y las fotos, y deja cada observación con archivo, sección y evidencia. Facundo e Isaac confirman los datos del montaje y las decisiones de fondo.
+- Mientras `codex/facundo-aportes-hydrovision` no esté integrada en `main`, las ramas de Claude parten de ella para conservar sus cambios, y sus pull requests se dirigen a esa rama. La integración en `main` sigue el flujo de `COLABORACION.md`.
+- La revisión de Codex y las evidencias pedidas se intercambian en la carpeta `INTERCAMBIO_CLAUDE_CODEX` de la PC de Isaac. Las decisiones y los pendientes que afectan al informe se copian a este archivo y a `PENDIENTES.md`.
 
 ## Estado del informe
 
-Versión 0.1: estructura completa por segmentos, contenido inicial y notas «Por completar». El PDF revisado tiene 53 páginas, mayormente destinadas a la estructura y al trabajo pendiente. No equivale a una entrega final.
+Versión intermedia del 5 de diciembre de 2026, rama `claude/integracion-v11`: integra los aportes de Facundo, el borrador Word v1.1 cotejado y el Capítulo 7 completo. Compila con XeLaTeX, Biber y MiKTeX 25.12 en Windows, con Times New Roman y Courier New incrustadas. El PDF tiene 67 páginas. El Capítulo 7 y el Anexo IV no tienen notas pendientes; el resto del informe conserva 56 notas «Por completar». No equivale a una entrega final.
 
 La selección de tres asignaturas de los resúmenes es provisional. Faltan fuentes técnicas verificadas, calibraciones, pruebas, resultados, conclusiones y documentos de cátedra preparados para anexar. El registro de asistencia de IA debe mantenerse durante la redacción.
 

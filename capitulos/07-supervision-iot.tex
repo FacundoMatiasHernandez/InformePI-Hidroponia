@@ -1,25 +1,82 @@
 \chapter{Plataforma de supervisión y comunicación IoT}
-HydroVision permite observar la instrumentación, consultar el histórico reciente, enviar órdenes manuales y acceder a imágenes. La arquitectura y los estados descritos corresponden a la revisión de software identificada en Referencias \cite{hydrovision-documentacion}.
+\label{cap:supervision}
+HydroVision es la aplicación web del proyecto. Recibe la telemetría de la ESP32-S3, conserva el estado del sistema y un histórico breve, presenta las variables al operador, transmite las órdenes manuales de las bombas y administra las imágenes de la ESP32-CAM. Este capítulo describe su evolución y su funcionamiento en la revisión 679baa5 del 11 de noviembre de 2026, la última integrada al repositorio, identificada en Referencias \cite{historial-webhidroponia,hydrovision-documentacion}. Los ensayos de comunicación y registro se plantean en el Capítulo~\ref{cap:validacion}.
+
+\section{Evolución del desarrollo}
+El desarrollo de la aplicación comenzó en abril de 2026, antes de la aprobación del tema, y se integró después al plan de la SAT \cite{sat-pi}. La primera versión era un tablero de demostración con datos simulados para ocho variables, un histórico de las últimas 40 muestras por sensor, alarmas por rangos y un canal de cámara simulado. Planteaba integrar más adelante un PLCnext con Node-RED, la ESP32 y una cámara en Raspberry Pi. En septiembre se retiraron esas alternativas y el tablero quedó dedicado a la ESP32 \cite{historial-webhidroponia}.
+
+La Tabla~\ref{tab:evolucion-web} resume las etapas que pueden verificarse en el historial Git. Las fechas son las de los commits y no fechan los ensayos. Los programas J17 de adquisición ingresaron juntos al repositorio el 11 de noviembre. Su evolución anterior se documenta en la bitácora de desarrollo y en el Capítulo~6 \cite{historial-webhidroponia,bitacora-desarrollo}.
+
+\begin{table}[htbp]
+\centering
+\caption[Etapas del desarrollo de HydroVision]{Etapas verificables del desarrollo de HydroVision (Fuente: historial Git del repositorio WebHidroponia \cite{historial-webhidroponia})}
+\label{tab:evolucion-web}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.1cm}Y@{}}
+\toprule Fecha (2026) & Commit & Cambio incorporado\\\midrule
+19 de abril & 498bb88 a 0359340 & Creación del repositorio e importación del tablero de demostración con datos simulados.\\
+17 de mayo & 45b245f & Firmware de ingesta directa desde una ESP32 hacia el servidor.\\
+19 de mayo & 83c19ca & Intermediación del video de la ESP32-CAM por el servidor.\\
+24 de agosto & a2b912f & Alternancia entre imagen fija y transmisión en vivo.\\
+3 al 7 de septiembre & 2113503 a 0397600 & Tablero dedicado a la ESP32 y retiro de las alternativas PLCnext y Raspberry Pi. Análisis foliar, iluminación de la captura, ráfagas repetibles y comparación de área.\\
+2 de noviembre & dc635a0 & Versión v4.4 del análisis visual, documentación del proyecto y guía de instalación en otra computadora.\\
+11 de noviembre & 679baa5 & Tablero de operador, mando Wi-Fi de cuatro bombas, perfiles de firmware J17 y versión v4.7 del análisis visual.\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Arquitectura de software de HydroVision}
-Un servidor Node.js recibe la telemetría de la ESP32-S3, actualiza el estado del sistema y entrega los datos a la interfaz web. El navegador muestra las variables y las salidas de mando. El servidor actúa además como intermediario entre el navegador y la ESP32-CAM. En el Anexo~\ref{anexo:api} se presenta el diagrama de comunicación y la relación de rutas de la aplicación.
+Un servidor Node.js recibe la telemetría de la ESP32-S3, actualiza el estado del sistema y entrega los datos a la interfaz web. Requiere Node.js 24 o posterior y usa el módulo HTTP de la plataforma, sin dependencias externas. Además de recibir datos, intermedia las órdenes de las bombas y el acceso a la ESP32-CAM, y sirve los archivos del tablero. El navegador ejecuta la interfaz, escrita en HTML, CSS y JavaScript, y también el análisis de imágenes \cite{hydrovision-documentacion}. En el Anexo~\ref{anexo:api} se presentan el diagrama de comunicación (Figura~\ref{fig:hydrovision-local-anexo}) y las rutas de la aplicación.
+
+Los datos ingresan por dos vías. La vía operativa es la publicación por Wi-Fi del firmware J17 Wi-Fi v3. La segunda es un puente USB que lee el puerto serie de la ESP32 desde la misma computadora y entrega los lotes al servidor. Se conserva para diagnóstico y para los programas J17 anteriores. El servidor no mezcla fuentes: mientras la ESP32 Wi-Fi está activa rechaza lecturas de otro origen, y al cambiar de fuente descarta las lecturas vigentes y el histórico \cite{hydrovision-documentacion}.
 
 \section{Comunicación y modelo de datos}
-La ESP32-S3 envía lotes JSON por HTTP. Cada lectura se asocia con un canal y el servidor registra, entre otros campos, su valor, unidad, instante y estado. El navegador consulta el estado inicial y recibe cambios posteriores por eventos enviados desde el servidor (SSE). El estado y el origen de una lectura permiten identificar datos inválidos, resultados de simulación y ausencia de actualizaciones \cite{hydrovision-documentacion,firmware-v3}.
+Cada 2~s, la ESP32-S3 envía por HTTP un lote JSON a la ruta de ingesta del servidor. El lote contiene la identificación del equipo, el perfil de firmware, todas las lecturas y el estado de las cuatro salidas. La identificación incluye un número de arranque aleatorio, un número de secuencia creciente y la versión del protocolo. Con esos datos el servidor descarta los reportes repetidos o fuera de orden y anula las órdenes pendientes de un arranque anterior. La placa espera como máximo 1~s para establecer la conexión y 1,8~s para recibir la respuesta. El Anexo~\ref{anexo:api} presenta un lote de ejemplo con valores ficticios \cite{firmware-v3,hydrovision-documentacion}.
+
+Cada lectura se asocia con un canal y el servidor registra, entre otros campos, su valor, unidad, instante, origen y estado. El estado distingue una lectura vigente de un error de adquisición, un valor sin calibrar, una estimación o la ausencia de datos. Las lecturas de pH y TDS llevan además el conteo del ADC y la tensión, y la EC se marca como estimada a partir del TDS. Los nombres de canal tienen forma de tópico, por ejemplo \texttt{huerta/sensores/agua/nivel}, pero esta revisión no usa un intermediario de mensajes. El navegador consulta el estado inicial y recibe el estado completo por eventos enviados desde el servidor (SSE) cada vez que cambia. El estado y el origen de una lectura permiten identificar datos inválidos, resultados de simulación y ausencia de actualizaciones \cite{hydrovision-documentacion,firmware-v3}.
 
 \section{Registro histórico y consulta}
-La aplicación conserva las últimas 40 muestras por sensor en el histórico reciente. El ensayo Wi-Fi del Anexo~\ref{anexo:ensayos} se recuperó del estado persistido en la computadora que alojaba el servidor. Para evaluar corridas prolongadas, los datos deben conservarse antes de que las nuevas muestras desplacen esa ventana \cite{hydrovision-documentacion,bitacora-hydrovision}.
-\pendiente{Verificar recuperación tras reinicio e implementar el registro requerido para pruebas de mayor duración.}
+La aplicación conserva las últimas 40 muestras por sensor en el histórico reciente. Con reportes cada 2~s, esa ventana abarca unos 80~s de operación. Después de cada ingesta, el servidor guarda el estado y el histórico en un archivo local y lo vuelve a cargar al iniciar. Cada escritura reemplaza la anterior, de modo que tras un reinicio queda disponible la última ventana y no un registro acumulado. El ensayo Wi-Fi del Anexo~\ref{anexo:ensayos} se recuperó del estado persistido en la computadora que alojaba el servidor \cite{hydrovision-documentacion,bitacora-hydrovision}.
+
+La revisión 679baa5 no exporta datos ni los almacena a largo plazo. Las corridas prolongadas de E-05 y E-08 requieren conservar los datos antes de que las nuevas muestras desplacen esa ventana, con un registro externo o una ampliación del servidor. La recuperación del estado tras un reinicio del servidor se comprobará en E-05. Para el análisis visual se guardan las imágenes de cada ráfaga y las 40 evaluaciones más recientes \cite{hydrovision-documentacion}.
 
 \section{Interfaz alertas y accionamiento manual}
-El tablero presenta variables, avisos y mandos por salida, con selección de pulso o modo continuo y una orden de apagado general. La indicación de actividad refleja el estado informado por la ESP32. El movimiento de líquido y el volumen entregado se verifican en el circuito hidráulico. La Figura~\ref{fig:hydrovision-operador} del Anexo~\ref{anexo:api} ilustra el tablero con datos simulados \cite{hydrovision-documentacion}.
+El tablero organiza la operación en cinco vistas: Resumen, Bombas, Cámara, Tendencias y Equipo. Cada valor se presenta con su estado y su instante de recepción. Una lectura sin actualización durante 15~s se muestra como vencida, y una salida sin reporte reciente pasa a «Sin señal» o «Sin confirmar» en lugar de conservar su último estado \cite{hydrovision-documentacion}.
+
+Las alertas surgen de comparar cada lectura con rangos de referencia fijos por variable, definidos en el servidor desde la versión de demostración de abril. Esos rangos no tienen un fundamento documentado en los requerimientos del cultivo y no se adoptaron como consignas (Capítulo~4). Por eso, que una lectura del registro del 11 de noviembre figure como crítica solo indica que quedó fuera de esos rangos. No constituye por sí misma una falla del canal ni una conclusión agronómica \cite{hydrovision-documentacion,bitacora-hydrovision}.
+
+Cuando existe un archivo válido de referencias en seco y con el sensor sumergido, el sensor resistivo se presenta como «Nivel resistivo» en porcentaje. El valor expresa la respuesta relativa entre ambas referencias, y la interfaz aclara que no mide litros ni el llenado del depósito. El servidor aplica las referencias aunque la comprobación a media inmersión del 10 de noviembre rechazó la interpolación lineal (Anexo~\ref{anexo:ensayos}). Esta revisión no implementa la alarma de nivel alto que el equipo asignó a ese sensor \cite{hydrovision-documentacion,bitacora-hydrovision}.
+
+El tablero presenta mandos por salida, con selección de pulso o modo continuo y una orden de apagado general. El pulso dura de 1 a 10~s y el modo continuo requiere una selección explícita. Cada orden recibe un identificador y vence a los 15~s si la ESP32 no confirma el estado pedido. El servidor entrega las órdenes pendientes en la respuesta a la siguiente publicación y solo las da por confirmadas cuando el reporte de la placa coincide. Una sola bomba puede funcionar a la vez: el servidor rechaza un encendido mientras otra salida está activa o tiene una orden pendiente, y el firmware aplica la misma restricción. Un encendido debe referirse a la revisión vigente del estado de control; si esta cambió, el servidor pide actualizar antes de encender. Las órdenes de apagado no tienen esa condición. El tablero advierte que cerrar la página no detiene el modo continuo \cite{hydrovision-documentacion,firmware-v3}.
+
+La indicación de actividad refleja el estado informado por la ESP32, sin realimentación de los contactos ni del caudal. El movimiento de líquido y el volumen entregado se verifican en el circuito hidráulico. La Figura~\ref{fig:hydrovision-operador} del Anexo~\ref{anexo:api} ilustra el tablero con datos simulados \cite{hydrovision-documentacion}.
 
 \section{Integración de cámara}
-La ESP32-CAM con sensor OV3660 brinda fotos JPEG y video MJPEG a través del servidor. En el perfil óptico de banco se tomaron ráfagas de tres fotos de \(2048\times1536\) píxeles. El navegador analiza la región de interés para estimar fracciones de píxeles amarillos y con marcas. La interpretación depende del foco, la iluminación y el encuadre. Los indicadores describen la apariencia de la escena bajo esas condiciones \cite{hydrovision-documentacion,validacion-vision}.
+La ESP32-CAM con sensor OV3660 brinda fotos JPEG y video MJPEG a través del servidor, que coordina las capturas para que una toma de análisis no compita con el video. Para el análisis se toma una ráfaga de tres fotos de \(2048\times1536\) píxeles, después de un tiempo de estabilización de al menos 2~s y del descarte de los primeros seis cuadros. La intensidad del flash es configurable. Las imágenes se guardan en la computadora. El navegador analiza la región de interés con la versión leaf-pixel-v4.7 para estimar fracciones de píxeles amarillos y con marcas. La interpretación depende del foco, la iluminación y el encuadre. Los indicadores describen la apariencia de la escena bajo esas condiciones \cite{hydrovision-documentacion,validacion-vision}.
+
+La aplicación incluye además un laboratorio que presenta patrones en una tableta como escena de prueba. Esos ensayos se informan como simulación (Tabla~\ref{tab:vision-tableta}) \cite{validacion-vision}.
 
 \section{Despliegue y acceso remoto}
-HydroVision funciona dentro de la red local con una computadora que aloja el servidor. La integración con una plataforma Cloud y la supervisión desde una red externa son objetivos de la SAT pendientes de implementación y prueba.
+HydroVision funciona dentro de la red local con una computadora que aloja el servidor. Esa computadora debe permanecer encendida para recibir la telemetría, coordinar la cámara y servir el tablero. El servidor atiende por omisión en el puerto 4173 de todas sus interfaces de red, de modo que otros equipos de la misma red pueden abrir el tablero. La ESP32 publica en la dirección de ingesta grabada en su configuración. Si cambia la dirección del servidor, hay que reconfigurar y volver a cargar el firmware. La comunicación usa HTTP sin cifrado, adecuado solo dentro de una red de confianza \cite{hydrovision-documentacion,firmware-v3}.
+
+La integración con una plataforma Cloud y la supervisión desde una red externa son objetivos de la SAT pendientes de implementación y prueba (Tabla~\ref{tab:cumplimiento-sat}). Su implementación requeriría transporte cifrado, otra forma de autenticar al equipo y al operador, y almacenamiento de los datos históricos fuera de la computadora local.
 
 \section{Configuración y autenticación}
-El servidor diferencia la operación desde el equipo anfitrión del control desde otro equipo de la red. Las opciones de despliegue y las rutas empleadas se documentan en el Anexo~\ref{anexo:api} \cite{hydrovision-documentacion}.
-\pendiente{Registrar la configuración de la instalación definitiva con ejemplos sin credenciales.}
+La configuración se carga desde archivos de entorno locales que no se versionan. El repositorio incluye ejemplos sin valores. La Tabla~\ref{tab:hydrovision-config} resume las variables. Las claves de la ESP32 se guardan en un archivo de secretos del firmware, también excluido del repositorio. Las opciones de despliegue y las rutas empleadas se documentan en el Anexo~\ref{anexo:api} \cite{hydrovision-documentacion,firmware-v3}.
+
+\begin{table}[htbp]
+\centering
+\caption[Variables de configuración de HydroVision]{Variables de configuración de HydroVision (Fuente: archivos de ejemplo y código del servidor \cite{hydrovision-documentacion})}
+\label{tab:hydrovision-config}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.2cm}Y@{}}
+\toprule Variable & Uso\\\midrule
+\texttt{DATA\_MODE} & Fuente esperada: Wi-Fi, que es la operativa, o USB para diagnóstico.\\
+\texttt{ESP32\_DEVICE\_ID} & Identificador de la placa autorizada a publicar y a recibir órdenes.\\
+\texttt{INGEST\_TOKEN} & Clave que la ESP32 envía en cada publicación. Con Wi-Fi debe tener al menos 16 caracteres.\\
+\texttt{RELAY\_CONTROL\_TOKEN} & Clave de control de las bombas para equipos distintos de la computadora anfitriona.\\
+\texttt{CAMERA\_MJPEG\_URL} y parámetros de captura & Dirección de la ESP32-CAM, rótulo, intensidad del flash y calidad JPEG.\\
+\texttt{ESP32\_SERIAL\_PORT}, \texttt{ESP32\_SERIAL\_BAUD} y \texttt{ESP32\_FIRMWARE\_PROFILE} & Puerto, velocidad y perfil de firmware del puente USB.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El servidor diferencia la operación desde el equipo anfitrión del control desde otro equipo de la red. La telemetría Wi-Fi se acepta solo con la clave de ingesta, enviada en un encabezado HTTP. El mando de las bombas se habilita únicamente cuando las dos claves tienen al menos 16 caracteres. Desde la computadora anfitriona se opera sin ingresar la clave de control. Desde otro equipo, el operador la ingresa y obtiene una sesión de 8~h limitada a las rutas de control, con un máximo de cinco intentos por minuto y por dirección. Las órdenes deben provenir del mismo origen que sirve el tablero. Como el transporte no está cifrado, estas claves resguardan la operación dentro de la red local y no bastan para habilitar un acceso desde Internet \cite{hydrovision-documentacion}.
