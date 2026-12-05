@@ -25,7 +25,7 @@ Se proponen cuatro estados para el controlador:
 \item \textbf{Arranque.} Al encender o reiniciar, las salidas quedan apagadas porque el nivel de apagado se carga antes de habilitar cada pin, como ya hace v3. Luego el controlador pasa a manual. El último modo usado se guarda como preferencia, sin habilitar salidas.
 \item \textbf{Manual.} Es el modo disponible en v3: pulsos de 1 a 10~s o encendido continuo, con parada individual o general.
 \item \textbf{Automático.} Se habilita con un rearme explícito del operador, también después de un reinicio, y solo si los sensores que gobiernan las reglas entregan lecturas válidas.
-\item \textbf{Falla.} Se activa si un sensor que gobierna una regla queda inválido durante más de un tiempo de confirmación \(T_f\) o si una bomba supera su tiempo máximo de encendido. Todas las salidas se apagan y el evento se registra. Para salir, la causa debe haber desaparecido y el operador debe reconocer la falla; el controlador vuelve entonces a manual.
+\item \textbf{Falla.} Se activa si una entrada que gobierna una salida de mando queda inválida durante más de un tiempo de confirmación \(T_f\) o si una bomba supera su tiempo máximo de encendido. El sensor resistivo superior no gobierna salidas, por lo que su indisponibilidad no lleva a este estado. Todas las salidas se apagan y el evento se registra. Para salir, la causa debe haber desaparecido y el operador debe reconocer la falla; el controlador vuelve entonces a manual.
 \end{itemize}
 \pendiente{Fijar \(T_f\), único para todas las reglas, antes de los ensayos E-06.}
 
@@ -34,20 +34,20 @@ Las reglas respetan la configuración hidráulica de la Tabla~\ref{tab:bombas}: 
 \begin{itemize}
 \item \textbf{B-CULTIVO.} Alterna un tiempo de marcha \(t_{on}\) y uno de pausa \(t_{off}\). Se inhibe si la distancia ultrasónica del depósito principal supera un máximo \(d_{\max}\), que corresponde a nivel bajo, o si esa lectura es inválida o está vencida.
 \item \textbf{Nivel bajo del depósito principal.} Genera un aviso con histéresis: se activa cuando la distancia supera \(d_{alta}\) y se libera cuando baja de \(d_{baja}\). La reposición es manual. Los canales ultrasónicos mostraron lecturas inválidas y dispersas en las ventanas registradas (Anexo~\ref{anexo:ensayos}), por lo que se evaluará en E-01 la mediana móvil de cinco reportes como filtro candidato, descartando los ecos inválidos. Su retardo y su validez en el canal del depósito siguen pendientes.
-\item \textbf{Aviso de nivel alto.} El sensor resistivo superior se usa como detector de dos estados. En banco entregó de 0 a 53 cuentas en seco y más de 2100 con agua, de modo que un umbral intermedio separa ambos estados; 1084,5 cuentas es una frontera exploratoria. El aviso no detiene bombas.
-\item \textbf{B-PH y B-NUTRIENTES.} La dosificación queda deshabilitada mientras pH y TDS no estén calibrados y los productos no estén definidos. La regla prevista aplica un pulso de duración fija, activa B-MEZCLA durante un tiempo de mezcla, espera una nueva medición válida y recién entonces decide otro pulso, con banda muerta y un máximo de pulsos por hora. El volumen de cada pulso se calcula con el caudal \(q\) y el volumen de arranque \(V_0\) que mide E-03 para cada bomba.
+\item \textbf{Aviso de nivel alto.} Según la descripción del montaje del equipo, el sensor resistivo superior se usa como detector de dos estados. En banco entregó de 0 a 53 cuentas en seco y más de 2100 con agua, de modo que un umbral intermedio separa ambos estados; 1084,5 cuentas es una frontera exploratoria. El aviso no detiene bombas. Si la sonda se desconecta o su lectura deja de ser válida, el tablero debe indicar que el aviso no está disponible. Su posición, su comportamiento y su restablecimiento se registrarán en E-02.
+\item \textbf{B-PH y B-NUTRIENTES.} La dosificación queda deshabilitada mientras pH y TDS no estén calibrados y los productos no estén definidos. La regla prevista aplica un pulso de duración fija, activa B-MEZCLA durante un tiempo de mezcla, espera una nueva medición válida y recién entonces decide otro pulso, con banda muerta y un máximo de pulsos por hora. El volumen de cada pulso se calcula con el caudal \(q\) y el intercepto del ajuste \(V_0\) que E-03 estima para cada bomba a partir del volumen descargado.
 \item \textbf{B-MEZCLA.} Se activa después de cada dosificación y con la misma protección por nivel bajo que B-CULTIVO.
 \end{itemize}
 \pendiente{Fijar \(t_{on}\), \(t_{off}\), \(d_{\max}\), \(d_{alta}\), \(d_{baja}\), el canal ultrasónico del depósito principal, el criterio de eco válido, la caducidad de la lectura y el umbral, la demora y el rearme del aviso alto.}
 
-El 16 de agosto se ensayó en banco una conmutación de relés por iluminancia que los activaba con 500~lx o más y los desactivaba con 400~lx o menos \cite{bitacora-desarrollo}. En v3 las cuatro salidas quedaron asignadas a bombas, por lo que la iluminación no forma parte de esta configuración.
+El 16 de agosto se ensayó en banco una lógica de conmutación de relés por iluminancia con histéresis: encendido desde 500~lx y apagado hasta 400~lx. El equipo informó que funcionó, pero el registro no conserva los valores de iluminancia en las transiciones ni el estado de las cargas \cite{bitacora-desarrollo}. En v3 las cuatro salidas quedaron asignadas a bombas, por lo que la iluminación no forma parte de esta configuración.
 
 \subsection{Protecciones}
 \begin{itemize}
 \item \textbf{Enclavamiento.} Como en v3, solo una salida puede estar activa. Habilitar dos a la vez exige verificar antes cargas, fuentes, corriente y retornos.
 \item \textbf{Tiempo máximo de encendido} por salida y por hora.
 \item \textbf{Pérdida del servidor.} En manual se conserva el corte local de v3 a los 30~s. En automático se debe fijar qué salida puede seguir sin enlace, con qué protecciones locales y durante cuánto tiempo.
-\item \textbf{Lectura inválida.} Ante una lectura inválida, la regla afectada inhibe su salida de inmediato, sin cambiar el modo. Si la invalidez persiste más de \(T_f\), el controlador pasa globalmente a falla.
+\item \textbf{Lectura inválida.} Ante una lectura inválida de una entrada que gobierna una salida, la regla afectada inhibe esa salida de inmediato, sin cambiar el modo. Si la invalidez persiste más de \(T_f\), el controlador pasa globalmente a falla. La indisponibilidad del sensor resistivo superior solo genera un aviso.
 \end{itemize}
 \pendiente{Fijar los tiempos máximos de encendido y la política en automático ante pérdida de enlace; verificarla en E-05.}
 

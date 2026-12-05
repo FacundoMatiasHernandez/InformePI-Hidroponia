@@ -42,7 +42,7 @@
   author = {{Proyecto HydroVision}},
   title = {Registros locales de inmersión del sensor resistivo y telemetría Wi-Fi},
   date = {2026-11},
-  note = {Series del 10 de noviembre y ventana local del 11 a las 17:55:57 (hora argentina). Archivos \path{water-level-calibration.json} y \path{runtime-state.json}}
+  note = {Series del sensor resistivo del 10 de noviembre y ventana de telemetría del 11 de noviembre entre las 20:22:58 y las 20:24:16 (hora argentina). Archivos \path{data/water-level-calibration.json} y \path{data/runtime-state.json} del repositorio WebHidroponia}
 }
 @misc{validacion-vision,
   author = {{Proyecto HydroVision}},
@@ -67,14 +67,14 @@
   author = {{OpenAI} and {Anthropic}},
   title = {Asistencia de IA en el borrador HydroVision y su incorporación al informe},
   date = {2026-12},
-  note = {ChatGPT/Codex y Claude Code. Borrador v1.1, integración del 5 de diciembre en la rama de aportes y versión intermedia preparada con Claude Code el mismo día. Redacción del Capítulo 7 y del Anexo IV con Claude Code (Claude Opus 5.5), también el 5 de diciembre. Consultas y secciones en planificacion/registro-ia.md.}
+  note = {ChatGPT/Codex y Claude Code. Borrador v1.1, integración del 5 de diciembre en la rama de aportes y versión intermedia preparada con Claude Code el mismo día. Redacción del Capítulo 7 y del Anexo IV e incorporación de la revisión 006 de Codex con Claude Code (Claude Opus 5.5), también el 5 de diciembre. Consultas y secciones en planificacion/registro-ia.md.}
 }
 
 @misc{bitacora-desarrollo,
   author = {{Proyecto HydroVision}},
   title = {Bitácora de desarrollo del Proyecto Integrador},
   date = {2026},
-  note = {Registro de trabajo no publicado: registro serie del 16 de agosto, comprobaciones de placa y ADC del 8 de noviembre, pruebas de relés y puesta en marcha de noviembre}
+  note = {Registro de trabajo no publicado «CODIGO TESIS»: salida serie del 16 de agosto (ítem 354), configuración y resultado informado del ensayo de relés por iluminancia del mismo día (ítems 366 y 371), comprobaciones de placa y ADC del 8 de noviembre, pruebas de relés y puesta en marcha de noviembre}
 }
 @misc{pcb-huerta,
   author = {{Proyecto PCB\_HUERTA}},
@@ -84,9 +84,27 @@
 }
 @manual{kicad-docs,
   author = {{KiCad}},
-  title = {PCB Editor y Schematic Editor, documentación de la versión 10},
+  title = {PCB Editor, documentación de la versión 10},
   url = {https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html},
   urldate = {2026-12-03}
+}
+@manual{kicad-eeschema,
+  author = {{KiCad}},
+  title = {Schematic Editor, documentación de la versión 10},
+  url = {https://docs.kicad.org/10.0/en/eeschema/eeschema.html},
+  urldate = {2026-12-05}
+}
+@misc{informe-julio,
+  author = {Hernández, Facundo Matías and Rodríguez, Isaac Rodrigo},
+  title = {Informe de avance mensual: julio de 2026},
+  date = {2026-08},
+  note = {Informe de avance del Proyecto Integrador, no publicado, en su versión guardada el 10 de agosto de 2026. Apartados de avance logrado durante julio, arquitectura de hardware y pruebas}
+}
+@misc{registro-suite-hydrovision,
+  author = {{Proyecto HydroVision}},
+  title = {Registro de la corrida secuencial de pruebas de software de HydroVision},
+  date = {2026-12-01},
+  note = {Archivo \path{suite-serial.log}, líneas 150 a 157, y su extracto \path{suite-serial_extracto.txt} en el paquete de auditoría del 3 de diciembre de 2026. Corrida del 30 de noviembre al 1 de diciembre sobre la revisión 679baa5}
 }
 @article{vought2024,
   author = {Vought, K. and Bayabil, H. K. and Pompeo, J. and Crawford, D. and Zhang, Y. and Correll, M. and Martin-Ryals, A.},

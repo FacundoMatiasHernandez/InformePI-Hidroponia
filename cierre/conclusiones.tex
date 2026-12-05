@@ -1,7 +1,7 @@
 \apartado{Conclusiones}
 
 \section*{Resultados en relación con la SAT}
-La arquitectura basada en ESP32-S3 integró canales de adquisición, una placa de interconexión fabricada y la visualización de telemetría en HydroVision dentro de la red local. El mando manual de cuatro salidas está implementado en el firmware. Quedan por verificar la actuación hidráulica de cada bomba y el desempeño del prototipo en una corrida integrada (Tabla~\ref{tab:cumplimiento-sat}).
+La arquitectura basada en ESP32-S3 integró canales de adquisición, una placa de interconexión fabricada y la visualización de telemetría en HydroVision dentro de la red local. El mando manual de cuatro salidas está implementado en el firmware. Quedan por verificar la actuación hidráulica de cada bomba y el desempeño del prototipo en una corrida integrada (Tabla~\ref{tab:cumplimiento-sat}). El objetivo general se cumplió en forma parcial: el sistema monitorea variables en banco y dentro de la red local y acciona las bombas en forma manual, pero la regulación automática no está implementada y su validación en la unidad hidropónica sigue pendiente.
 
 \section*{Conclusión general}
 El banco permitió seguir una lectura desde la entrada del microcontrolador hasta el tablero e identificar condiciones que impiden utilizarla para regular el cultivo. En particular, los ensayos detectaron pH inválido, saturación del canal TDS e inconsistencias en varios ecos ultrasónicos. El ensayo resistivo distinguió estados seco y mojado y mostró una respuesta a media inmersión alejada de la interpolación lineal. Su aptitud para emitir el aviso de nivel alto se evaluará en la posición final de montaje.

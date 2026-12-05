@@ -50,7 +50,7 @@ Instrumentación adicional: DHT11, DS18B20, módulo PH-4502C, módulo TDS analó
 
 ## Estado del informe
 
-Versión intermedia del 5 de diciembre de 2026, rama `claude/integracion-v11`: integra los aportes de Facundo, el borrador Word v1.1 cotejado y el Capítulo 7 completo. Compila con XeLaTeX, Biber y MiKTeX 25.12 en Windows, con Times New Roman y Courier New incrustadas. El PDF tiene 67 páginas. El Capítulo 7 y el Anexo IV no tienen notas pendientes; el resto del informe conserva 56 notas «Por completar». No equivale a una entrega final.
+Versión intermedia del 5 de diciembre de 2026, rama `claude/integracion-v11`: integra los aportes de Facundo, el borrador Word v1.1 cotejado, el Capítulo 7 completo y las correcciones de la revisión 006 de Codex. Compila con XeLaTeX, Biber y MiKTeX 25.12 en Windows, con Times New Roman y Courier New incrustadas. El PDF tiene 69 páginas. El Capítulo 7 y el Anexo IV no tienen notas pendientes; el resto del informe conserva 56 notas «Por completar». No equivale a una entrega final.
 
 La selección de tres asignaturas de los resúmenes es provisional. Faltan fuentes técnicas verificadas, calibraciones, pruebas, resultados, conclusiones y documentos de cátedra preparados para anexar. El registro de asistencia de IA debe mantenerse durante la redacción.
 
