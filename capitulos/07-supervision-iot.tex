@@ -1,28 +1,25 @@
 \chapter{Plataforma de supervisión y comunicación IoT}
-Este capítulo describe HydroVision como interfaz entre el operador y el sistema instrumentado. Se organiza la documentación de comunicaciones, almacenamiento, visualización, órdenes, cámara y despliegue.
+HydroVision permite observar la instrumentación, consultar el histórico reciente, enviar órdenes manuales y acceder a imágenes. La arquitectura y los estados descritos corresponden a la revisión de software identificada en Referencias \cite{hydrovision-documentacion}.
 
 \section{Arquitectura de software de HydroVision}
-El proyecto utiliza una aplicación web con servidor Node.js y una interfaz de supervisión en el navegador. La descripción detallada se vinculará con la versión de código empleada en los ensayos \cite{hydrovision-documentacion}.
-\pendiente{Agregar diagrama de módulos, responsabilidades y versión de referencia.}
+Un servidor Node.js recibe la telemetría de la ESP32-S3, actualiza el estado del sistema y entrega los datos a la interfaz web. El navegador muestra las variables y las salidas de mando. El servidor actúa además como intermediario entre el navegador y la ESP32-CAM. En el Anexo~\ref{anexo:api} se presenta el diagrama de comunicación y la relación de rutas de la aplicación.
 
 \section{Comunicación y modelo de datos}
-La documentación interna identifica un mecanismo de envío de lecturas desde la ESP32 hacia HydroVision. El contrato de datos debe describir origen, canal, magnitud, unidad y condición de lectura.
-\pendiente{Documentar el contrato vigente y la correspondencia de canales; trasladar los ejemplos completos de API al Anexo IV.}
+La ESP32-S3 envía lotes JSON por HTTP. Cada lectura se asocia con un canal y el servidor registra, entre otros campos, su valor, unidad, instante y estado. El navegador consulta el estado inicial y recibe cambios posteriores por eventos enviados desde el servidor (SSE). El estado y el origen de una lectura permiten identificar datos inválidos, resultados de simulación y ausencia de actualizaciones \cite{hydrovision-documentacion,firmware-v3}.
 
 \section{Registro histórico y consulta}
-\pendiente{Verificar y describir el almacenamiento vigente, retención, consulta, exportación y comportamiento ante reinicio. Incorporar un registro real identificable.}
+La aplicación conserva las últimas 40 muestras por sensor en el histórico reciente. El ensayo Wi-Fi del Anexo~\ref{anexo:ensayos} se recuperó del estado persistido en la computadora que alojaba el servidor. Para evaluar corridas prolongadas, los datos deben conservarse antes de que las nuevas muestras desplacen esa ventana \cite{hydrovision-documentacion,bitacora-hydrovision}.
+\pendiente{Verificar recuperación tras reinicio e implementar el registro requerido para pruebas de mayor duración.}
 
 \section{Interfaz alertas y accionamiento manual}
-Las bombas se controlan manualmente. La interfaz y sus confirmaciones deben documentarse con capturas de la versión utilizada. La alarma de nivel alto se presenta como función de aviso.
-\pendiente{Agregar capturas en grises, identificación de mandos, estados y alertas y su correspondencia con el hardware.}
+El tablero presenta variables, avisos y mandos por salida, con selección de pulso o modo continuo y una orden de apagado general. La indicación de actividad refleja el estado informado por la ESP32. El movimiento de líquido y el volumen entregado se verifican en el circuito hidráulico. La Figura~\ref{fig:hydrovision-operador} del Anexo~\ref{anexo:api} ilustra el tablero con datos simulados \cite{hydrovision-documentacion,informe-hydrovision-v11}.
 
 \section{Integración de cámara}
-Los antecedentes de desarrollo incluyen una ESP32-CAM para incorporar imágenes a HydroVision. La configuración y los resultados de esa integración se revisarán contra la versión actual antes de incorporarlos como evidencia.
-\pendiente{Precisar módulo, perfiles de imagen, actualización, limitaciones y pruebas de cámara. Recuperar las imágenes previas solo si representan la versión documentada.}
+La ESP32-CAM con sensor OV3660 brinda fotos JPEG y video MJPEG a través del servidor. En el perfil óptico de banco se tomaron ráfagas de tres fotos de \(2048\times1536\) píxeles. El navegador analiza la región de interés para estimar fracciones de píxeles amarillos y con marcas. La interpretación depende del foco, la iluminación y el encuadre. Los indicadores describen la apariencia de la escena bajo esas condiciones \cite{hydrovision-documentacion,validacion-vision}.
 
 \section{Despliegue y acceso remoto}
-HydroVision funciona actualmente dentro de la red local. El acceso desde redes externas y la integración con una plataforma Cloud siguen pendientes; la disponibilidad local no acredita el cumplimiento de ese objetivo de la SAT.
-\pendiente{Documentar el despliegue externo cuando se implemente y registrar sus pruebas.}
+HydroVision funciona dentro de la red local con una computadora que aloja el servidor. La integración con una plataforma Cloud y la supervisión desde una red externa son objetivos de la SAT pendientes de implementación y prueba.
 
 \section{Configuración y autenticación}
-\pendiente{Describir configuración y mecanismos de autenticación efectivamente utilizados. Incluir ejemplos sin contraseñas, tokens ni archivos privados de la instalación.}
+El servidor diferencia la operación desde el equipo anfitrión del control desde otro equipo de la red. Las opciones de despliegue y las rutas empleadas se documentan en el Anexo~\ref{anexo:api} \cite{hydrovision-documentacion}.
+\pendiente{Registrar la configuración de la instalación definitiva con ejemplos sin credenciales.}

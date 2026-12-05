@@ -1,5 +1,5 @@
 \chapter{Diseño y construcción del hardware y de la unidad hidropónica}
-Este capítulo documenta los componentes y su integración física. La descripción inicial recoge los elementos confirmados por el equipo; planos, dimensiones, alimentación y correspondencia de conexiones se completarán con el montaje definitivo.
+Este capítulo documenta los componentes confirmados por el equipo y el paso del montaje de banco a una placa de interconexión fabricada. El Anexo~\ref{anexo:pcb} reúne las vistas de la placa, sus datos de fabricación y las conexiones de las salidas de mando.
 
 \section{Estructura física y circuito hidráulico}
 El depósito principal alimenta el caño superior donde se ubica el cultivo. Dos depósitos auxiliares se destinan a los productos de corrección de pH y de nutrientes. La recirculación del depósito principal tiene una bomba dedicada.
@@ -28,10 +28,12 @@ MH-Z19B & CO₂ ambiente\\
 \bottomrule
 \end{tabularx}
 \end{table}
-\pendiente{Completar cantidad de los módulos restantes, ubicación, señales, acondicionamiento y esquema eléctrico. No confundir canales reservados en firmware con sensores instalados.}
+El firmware define cinco canales ultrasónicos y los ensayos anteriores usaron esa numeración. La configuración actual del equipo emplea tres HC-SR04, uno por depósito \cite{firmware-v3,informe-hydrovision-v11}.
+\pendiente{Completar la correspondencia entre depósitos y canales, la ubicación de los sensores restantes, el acondicionamiento y el esquema eléctrico.}
 
 \section{Alimentación y protecciones}
-\pendiente{Documentar tensiones y corrientes reales, fuentes, regulación, conexiones de masa y protecciones del montaje. No adoptar automáticamente los valores previstos en la SAT como especificación del equipo terminado.}
+La placa distribuye 5~V, 3,3~V y masa. Durante las comprobaciones en banco se informaron aproximadamente 5,2~V en puertos de la rama de 5~V y 3,3~V en la rama correspondiente. Se trata de verificaciones puntuales de la placa soldada \cite{informe-hydrovision-v11}.
+\pendiente{Documentar fuentes, regulación y protecciones, y medir tensiones y corrientes durante el arranque y la operación de las bombas.}
 
 \section{Bombas y etapas de potencia}
 La Tabla~\ref{tab:bombas} asigna nombres funcionales propuestos a las cuatro bombas peristálticas. Todavía no se seleccionaron ni adquirieron los productos de dosificación. No existe una bomba dedicada a reponer agua desde una fuente externa en el depósito principal.
@@ -40,7 +42,7 @@ La Tabla~\ref{tab:bombas} asigna nombres funcionales propuestos a las cuatro bom
 \caption{Funciones de las bombas (Fuente: descripción del equipo)}
 \label{tab:bombas}
 \begin{tabularx}{\textwidth}{@{}p{3.4cm}Y@{}}
-\toprule Identificación propuesta & Recorrido o función\\\midrule
+\toprule Bomba & Recorrido o función\\\midrule
 B-CULTIVO & Depósito principal hacia el caño de cultivo\\
 B-PH & Depósito auxiliar de pH hacia el depósito principal\\
 B-NUTRIENTES & Depósito de nutrientes hacia el depósito principal\\
@@ -51,7 +53,7 @@ B-MEZCLA & Recirculación del contenido del depósito principal\\
 \pendiente{Agregar modelo, tensión, caudal, etapa de accionamiento y correspondencia real con cada salida; estos nombres no asignan números de relé.}
 
 \section{Esquemáticos placa y conectores}
-\pendiente{Incorporar esquema vigente, pinout, diseño de la placa de interconexión o PCB y detalle de conectores. Llevar los planos completos al Anexo I.}
+La placa se diseñó en KiCad con dos caras de cobre y perforaciones sin metalizar. Agrupa la alimentación, las interfaces de los sensores y las salidas de mando alrededor del módulo ESP32-S3. El equipo confeccionó una exportación de fabricación en septiembre de 2026 y documentó dos redes que requieren puentes de alambre. La revisión de diseño y las fotografías del montaje figuran en el Anexo~\ref{anexo:pcb} \cite{informe-hydrovision-v11}.
 
 \section{Montaje y lista de materiales}
 \pendiente{Describir integración mecánica y eléctrica y presentar materiales y costos con fecha de referencia. Conservar fotografías propias y sus pies de figura.}

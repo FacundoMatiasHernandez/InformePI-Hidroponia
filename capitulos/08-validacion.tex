@@ -1,11 +1,11 @@
 \chapter{Integración y procedimiento de validación}
-Este capítulo reserva los procedimientos que permitirán evaluar los requerimientos del sistema. La estructura distingue pruebas de banco, ensayos de la unidad hidropónica y evaluación de la automatización, sin atribuir resultados que aún no se registraron.
+Este capítulo distingue las pruebas efectuadas en banco de las requeridas sobre la unidad hidropónica. Los registros disponibles y las planillas de verificación se organizan por fecha y montaje en el Anexo~\ref{anexo:ensayos}.
 
 \section{Integración y versión del prototipo}
-\pendiente{Identificar hardware, firmware, aplicación y configuración de cada montaje ensayado. Registrar fecha, responsables y condiciones.}
+La evidencia disponible incluye el J17 multisensor con salida serie del 16 de agosto, el ensayo resistivo en GPIO3 del 10 de noviembre y la adquisición local con J17 Wi-Fi v3 del 11 de noviembre de 2026. Para cada ensayo se conserva la información disponible del montaje. El protocolo de aceptación debe registrar además responsables, revisión física, canales conectados, instrumentos y condiciones \cite{informe-hydrovision-v11,bitacora-hydrovision}.
 
 \section{Plan de ensayos y criterios de aceptación}
-La Tabla~\ref{tab:ensayos} propone un registro inicial. Los criterios cuantitativos y resultados todavía deben completarse.
+La Tabla~\ref{tab:ensayos} identifica los ensayos principales. El Anexo~\ref{anexo:ensayos} desarrolla los procedimientos para bombas, sensores, fallas de comunicación y corrida integrada. Los criterios cuantitativos de aceptación se deben fijar antes de la prueba.
 \begin{table}[H]
 \centering
 \caption{Organización preliminar de ensayos (Fuente: elaboración propia)}
@@ -28,9 +28,9 @@ E-06 & Automatización futura & Respuesta respecto de consignas\\
 La calibración está pendiente. El kit buffer de pH todavía no se recibió. No se dispone en esta versión de curvas, errores o incertidumbres validados.
 \pendiente{Completar procedimientos por canal, repeticiones y resultados de calibración cuando se ejecuten.}
 \section{Pruebas de bombas control y fallos}
-\pendiente{Separar pruebas de accionamiento manual, caracterización de bombas y validación futura de automatización. Registrar también la alarma resistiva y las condiciones de fallo ensayadas.}
+Para las bombas se registrarán por separado orden, estado informado, actuación eléctrica y volumen de agua entregado. La respuesta ante pérdida de enlace se mide con carga y se coteja con el tiempo de corte del firmware. La alarma superior se ensaya en el depósito y su resultado se vincula con el ascenso del agua y el aviso observado.
 \section{Conectividad supervisión histórico y cámara}
-\pendiente{Definir pruebas de transmisión, recepción, reconexión, actualización de interfaz, histórico y cámara. El acceso externo requiere un ensayo propio una vez implementado.}
+La prueba Wi-Fi utiliza el histórico local para medir el intervalo entre reportes y distinguir datos recibidos de lecturas inválidas. La prueba visual de banco empleó ráfagas de patrones en tableta con condiciones registradas (Tabla~\ref{tab:vision-tableta}). La reconexión, una corrida prolongada y el acceso externo requieren ensayos propios \cite{bitacora-hydrovision,validacion-vision}.
 \section{Ensayos en la unidad hidropónica y uso de recursos}
 \pendiente{Precisar qué pruebas se realizaron en banco y cuáles en la huerta. Identificar si hubo cultivo, su estado, duración del ensayo y mediciones de consumo cuando existan.}
 \section{Tratamiento de datos y repetibilidad}

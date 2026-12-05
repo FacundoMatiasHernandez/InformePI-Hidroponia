@@ -1,8 +1,42 @@
 \chapter{API despliegue y configuración}
-Este anexo reúne el material complementario correspondiente al desarrollo documentado en el cuerpo del informe.
+\label{anexo:api}
+\begingroup
+\setlength{\intextsep}{16pt}
 
+\section{Arquitectura y tablero de operador}
+La Figura~\ref{fig:hydrovision-local-anexo} muestra los dos flujos que llegan al servidor. La Figura~\ref{fig:hydrovision-operador} ilustra la presentación de los cuatro mandos de bomba.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.20\textheight,keepaspectratio]{anexos/figuras-hydrovision/arquitectura.jpg}
+\caption[Arquitectura local de HydroVision]{Flujo de telemetría, órdenes e imágenes en HydroVision local (Fuente: documentación del equipo \cite{informe-hydrovision-v11})}
+\label{fig:hydrovision-local-anexo}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.34\textheight,keepaspectratio]{anexos/figuras-hydrovision/operador.jpg}
+\caption[Tablero de HydroVision con datos simulados]{Tablero de operación reproducido con datos simulados (Fuente: documentación del equipo \cite{informe-hydrovision-v11})}
+\label{fig:hydrovision-operador}
+\end{figure}
+
+\clearpage
 \section{Contrato de datos e interfaces}
-\pendiente{Documentar rutas y ejemplos de mensajes de la versión vigente.}
+La Tabla~\ref{tab:hydrovision-rutas} identifica las rutas de publicación, consulta y mando.
+\begin{table}[H]
+\centering
+\caption[Rutas de comunicación local]{Rutas principales de la comunicación local (Fuente: código y documentación de HydroVision \cite{hydrovision-documentacion,firmware-v3})}
+\label{tab:hydrovision-rutas}
+\begin{tabularx}{\textwidth}{@{}l>{\ttfamily}lY@{}}
+\toprule Método & Ruta & Función\\\midrule
+POST & /api/ingest/batch & Recibir lecturas y estados de la ESP32. La respuesta puede incluir órdenes pendientes.\\
+GET & /api/bootstrap & Entregar estado inicial e histórico reciente a la interfaz.\\
+GET & /api/stream & Enviar actualizaciones mediante SSE.\\
+POST & /api/control/actuator & Registrar una orden manual para una salida.\\
+POST & /api/control/stop-all & Solicitar el apagado de las salidas habilitadas.\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Configuración reproducible}
-\pendiente{Incluir instrucciones y ejemplos con valores ficticios, sin credenciales reales.}
+\pendiente{Incluir un ejemplo de lote JSON con datos ficticios y documentar paquetes, versiones y configuración de arranque sin datos privados de la instalación.}
+\endgroup

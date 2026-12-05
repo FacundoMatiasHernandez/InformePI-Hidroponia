@@ -1,11 +1,13 @@
 \apartado{Conclusiones}
-Este apartado se completará a partir de los resultados y de su relación con los objetivos aprobados. La existencia de una arquitectura y de accionamiento manual no se presenta como validación del control automático previsto.
 
 \section*{Resultados en relación con la SAT}
-\pendiente{Responder a los objetivos del proyecto con respaldo en los ensayos y la matriz de cumplimiento.}
+La arquitectura basada en ESP32-S3 integró canales de adquisición, una placa de interconexión fabricada y la visualización de telemetría en HydroVision dentro de la red local. El mando manual de cuatro salidas está implementado en el firmware. Quedan por verificar la actuación hidráulica de cada bomba y el desempeño del prototipo en una corrida integrada (Tabla~\ref{tab:cumplimiento-sat}).
+
 \section*{Conclusión general}
-\pendiente{Redactar una conclusión clara y concreta sobre el problema abordado y el alcance efectivamente logrado.}
+El banco permitió seguir una lectura desde la entrada del microcontrolador hasta el tablero e identificar condiciones que impiden utilizarla para regular el cultivo. En particular, los ensayos detectaron pH inválido, saturación del canal TDS e inconsistencias en varios ecos ultrasónicos. El ensayo resistivo distinguió estados seco y mojado y mostró una respuesta a media inmersión alejada de la interpolación lineal. Su aptitud para emitir el aviso de nivel alto se evaluará en la posición final de montaje.
+
 \section*{Aporte a la Ingeniería Electrónica}
-\pendiente{Explicar el aporte de integración o desarrollo propio y delimitar qué se apoya en tecnologías existentes.}
+El desarrollo propio combina la distribución de alimentación y señales en una PCB, la adquisición de sensores con interfaces diferentes y la comunicación entre el firmware y el tablero. Conservar el valor crudo, el origen y el estado de cada reporte facilita el diagnóstico y permite vincular las observaciones de banco con mejoras específicas de hardware y software.
+
 \section*{Limitaciones recomendaciones y continuidad}
-\pendiente{Identificar las limitaciones demostradas y diferenciar las tareas exigidas para completar la SAT de ampliaciones posteriores al proyecto.}
+Para validar los objetivos de la SAT se deben calibrar los canales, medir caudal o volumen por pulso, verificar la alimentación y las protecciones con carga, e implementar y ensayar la estrategia automática. La supervisión desde una red externa y la comparación de recursos requieren ensayos específicos. El análisis foliar queda como función complementaria, con validación óptica de banco y evaluación pendiente en hojas reales.

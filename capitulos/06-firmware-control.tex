@@ -1,30 +1,30 @@
 \chapter{Firmware y estrategias de control}
-Este capítulo organiza la adquisición, el accionamiento manual y la comunicación del sistema embebido. Las estrategias automáticas se documentarán como desarrollo pendiente hasta que se implementen y evalúen.
+Este capítulo describe la adquisición, el accionamiento manual y la comunicación del sistema embebido. También presenta la estrategia automática propuesta.
 
 \section{Organización del firmware}
-La referencia local consultada corresponde a \texttt{tesis\_huerta\_j17\_wifi\_v3}, con adquisición y cuatro salidas para bombas \cite{firmware-v3}. La versión efectivamente cargada y su fecha deben quedar asociadas a cada ensayo.
-\pendiente{Agregar estructura de archivos, tareas, diagrama de estados y versión reproducible.}
+El J17 pasó de la salida serie al diagnóstico por conteos ADC y milivoltios. Luego incorporó el envío de lecturas por Wi-Fi. La revisión J17 Wi-Fi v3 añadió una cuarta salida para bombas \cite{informe-hydrovision-v11,firmware-v3}. El Anexo~\ref{anexo:pcb} relaciona las salidas del código con los conectores de la revisión de placa documentada.
 
 \section{Muestreo conversión filtrado y calibración}
-Los sensores aún no fueron calibrados. El equipo espera un kit buffer para la calibración de pH; las verificaciones de los restantes canales se documentarán de manera independiente. El sensor resistivo se destina a una alarma de nivel alto y no se utiliza aquí como estimador continuo del volumen del tanque.
-\pendiente{Describir los intervalos y cálculos vigentes y completar los procedimientos y registros de calibración. Diferenciar TDS de cualquier estimación de EC.}
+Los períodos nominales de adquisición son 1~s para los niveles, 2~s para iluminancia, 5~s para temperatura y humedad ambiente, y 10~s para CO₂ y las variables del agua. La publicación Wi-Fi se programa cada 2~s y reenvía el último valor disponible de cada canal. El número de reportes recibidos puede superar el número de adquisiciones nuevas \cite{firmware-v3}.
+
+El firmware conserva el dato crudo de las entradas analógicas para diagnóstico. Estima la conductividad eléctrica (EC), en mS/cm, mediante \(\mathrm{EC}_{\mathrm{est}}=\mathrm{TDS}/500\) cuando TDS se expresa en ppm. La relación reproduce el cálculo del programa. La calibración del canal de TDS y el contraste de la estimación con un conductímetro todavía están pendientes. El equipo espera el kit buffer para calibrar pH \cite{firmware-v3}.
 
 \section{Estados y modos de operación}
-El modo de operación confirmado es manual. Las cuatro bombas cumplen las funciones descritas en la Tabla~\ref{tab:bombas}. No se presenta todavía un modo automático como implementado.
-\pendiente{Documentar arranque, espera, órdenes, parada y confirmación de estado en el firmware vigente.}
+El firmware arranca con las salidas apagadas. En modo manual, el operador puede solicitar pulsos de 1 a 10~s o un encendido continuo, y ordenar la parada individual o de todas las salidas. El servidor y la ESP32 limitan la actuación a una bomba a la vez. Una tarea local finaliza los pulsos y corta la salida activa tras 30~s sin respuesta válida del servidor. Un reinicio o la recuperación del enlace después de ese corte requieren una nueva orden de encendido \cite{firmware-v3,hydrovision-documentacion}.
+\pendiente{Confirmar en banco el tiempo de corte y la respuesta física de las cuatro bombas. Vincular cada salida de software con la función hidráulica correspondiente.}
 
 \section{Algoritmos y reglas de actuación}
-La documentación de referencia contempla accionamiento por pulsos o continuo y un enclavamiento entre salidas \cite{firmware-v3}. Esas funciones deben contrastarse con la instalación antes de describir sus ensayos.
-\pendiente{Explicar primero el accionamiento manual real. Desarrollar después las reglas automáticas, sus parámetros, secuencias de dosificación y mezcla y criterios de aceptación.}
+Para automatizar la operación se propone una lógica local en la ESP32 con estados de arranque, espera manual, operación automática y falla. La secuencia de dosificación propuesta aplica un pulso acotado, realiza la mezcla y espera una nueva medición válida antes de decidir otra acción. Requiere calibrar pH y TDS, contrastar EC, identificar los productos, caracterizar el volumen por pulso y definir límites de actuación. Ante una lectura inválida o una falla crítica, se propone inhibir la actuación automática afectada y registrar el evento. El retorno a la operación requiere verificar las condiciones y rearmar el sistema \cite{informe-hydrovision-v11}.
+
+Una futura protección por nivel bajo de la bomba de cultivo utilizaría la distancia ultrasónica del depósito principal, previa validación de su montaje y de sus umbrales. El sensor resistivo superior conserva su función de aviso por nivel alto. La propuesta prevé reposición manual de agua porque el depósito no cuenta con una bomba de alimentación. Los protocolos pendientes se detallan en el Anexo~\ref{anexo:ensayos}.
 
 \section{Estrategias de uso de agua y energía}
-La recirculación para mezcla dispone de una bomba dedicada. No se cuenta todavía con una evaluación cuantitativa del consumo ni con evidencia para atribuir un ahorro al prototipo.
-\pendiente{Definir la estrategia y una referencia de comparación para evaluar agua y energía, en correspondencia con los objetivos de la SAT.}
+La recirculación para mezcla dispone de una bomba dedicada.
+\pendiente{Definir la estrategia y medir el consumo de agua y energía frente a una referencia.}
 
 \section{Comunicación reconexión y órdenes}
-La ESP32-S3 y HydroVision se comunican en la red local. El informe describirá por separado el envío de lecturas y la recepción o confirmación de órdenes.
-\pendiente{Documentar intercambio de mensajes, tiempos, manejo de duplicados y comportamiento ante pérdida de enlace según el código vigente.}
+La ESP32-S3 comunica las lecturas y el estado de las salidas a HydroVision. El servidor incluye las órdenes pendientes en la respuesta a la publicación. Cada orden lleva un identificador y caduca si la placa no la recibe a tiempo. La ESP32 rechaza duplicados y el siguiente reporte informa el resultado. HydroVision distingue una salida apagada de un estado sin confirmar cuando deja de recibir telemetría \cite{firmware-v3,hydrovision-documentacion}.
 
 \section{Alarmas y respuesta ante fallos}
-El sensor resistivo superior se destina exclusivamente a una alarma de nivel alto; no se le atribuye una parada automática de bombas. La activación y visualización deben quedar respaldadas por una prueba funcional.
-\pendiente{Precisar las condiciones de alarma, su confirmación y el comportamiento ante fallo de sensor, ausencia de datos y reinicio.}
+El sensor resistivo superior se destina a un aviso de nivel alto. Su ensayo en el depósito debe registrar el ascenso y descenso del agua, el aviso y su restablecimiento.
+\pendiente{Fijar umbral, demora y rearme del aviso. Definir qué hará el control automático ante una pérdida de enlace.}

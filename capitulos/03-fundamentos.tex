@@ -2,13 +2,14 @@
 Este capítulo reúne los conceptos necesarios para interpretar las variables del proceso, la adquisición de datos, la actuación y el intercambio de información. Su desarrollo se limitará a los fundamentos que resulten pertinentes para el trabajo.
 
 \section{Principios del sistema hidropónico y variables relevantes}
-\pendiente{Explicar las variables ambientales e hídricas y las propiedades de la solución nutritiva, apoyándose en fuentes.}
+En hidroponía, el agua transporta los nutrientes hasta las raíces. La temperatura del agua, el nivel, el pH y la conductividad eléctrica describen aspectos de la solución y de su disponibilidad. La temperatura y la humedad del aire, la iluminación y el CO₂ describen el ambiente del cultivo. El pH expresa la acidez en escala logarítmica. La temperatura y los iones disueltos influyen en la conductividad eléctrica. En el montaje, el valor de EC se estima mediante una conversión de TDS que requiere verificarse con un instrumento de referencia \cite{informe-hydrovision-v11,firmware-v3}.
 \section{Principios de medición de las variables}
-\pendiente{Desarrollar los principios de medición de temperatura, humedad, nivel, pH, TDS, conductividad, iluminación y CO₂, diferenciando medición directa y estimaciones.}
+La sonda DS18B20 convierte la temperatura en una lectura digital y la comunica mediante un bus 1-Wire \cite{datasheet-ds18b20}. Para medir distancia, los sensores ultrasónicos registran el tiempo \(t\) de ida y vuelta del pulso acústico. Con velocidad del sonido \(c\), la distancia al blanco es \(d=ct/2\). Se requiere un eco válido y se obtiene la altura del líquido a partir de la distancia y la geometría del depósito \cite{informe-hydrovision-v11}.
+\pendiente{Completar el principio de los canales de pH, TDS, humedad, iluminación y CO₂ con las fichas de los módulos empleados.}
 \section{Acondicionamiento adquisición y calibración}
 \pendiente{Definir adquisición, acondicionamiento, calibración, error e incertidumbre con fuentes y un nivel de detalle proporcional al proyecto.}
 \section{Sistemas embebidos e interfaces}
-\pendiente{Describir procesamiento embebido, entradas y salidas, conversión analógica a digital e interfaces de comunicación.}
+El ADC integrado en la ESP32-S3 convierte tensiones en conteos. Su interpretación depende de la referencia de masa, el rango de entrada y la configuración. Si la entrada satura, el conteo deja de reflejar incrementos de tensión. Conservar el conteo y la tensión junto a la conversión en unidades físicas facilita distinguir una falla de adquisición de un cambio del proceso \cite{datasheet-esp32s3,firmware-v3}.
 \section{Fundamentos de control y actuación}
 \pendiente{Distinguir supervisión, accionamiento manual y control automático; presentar realimentación, alarmas y tratamiento de fallos.}
 \section{Comunicación supervisión y registro de datos}
