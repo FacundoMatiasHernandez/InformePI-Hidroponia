@@ -4,11 +4,11 @@ Los registros de este anexo corresponden a montajes y fechas identificados. Se r
 
 \section{Registro serie del 16 de agosto de 2026}
 \label{sec:registro-serie}
-La Tabla~\ref{tab:registro-serie} transcribe siete bloques consecutivos del J17 multisensor, con los relés apagados en modo diagnóstico. En los siete se informaron 146,88~lx, 18,8~\textdegree C de aire y 77\,\% de humedad relativa. Los resultados de pH y TDS se reproducen como salidas del cálculo de esa versión. El ensayo se realizó en banco, sin contraste con patrones \cite{informe-hydrovision-v11}.
+La Tabla~\ref{tab:registro-serie} transcribe siete bloques consecutivos del J17 multisensor, con los relés apagados en modo diagnóstico. En los siete se informaron 146,88~lx, 18,8~\textdegree C de aire y 77\,\% de humedad relativa. Los resultados de pH y TDS se reproducen como salidas del cálculo de esa versión. El ensayo se realizó en banco, sin contraste con patrones \cite{bitacora-desarrollo}.
 
 \begin{table}[H]
 \centering
-\caption[Salidas serie de banco del 16 de agosto]{Salidas serie de banco del 16 de agosto (Fuente: transcripción de la bitácora en el borrador del equipo \cite{informe-hydrovision-v11})}
+\caption[Salidas serie de banco del 16 de agosto]{Salidas serie de banco del 16 de agosto (Fuente: transcripción de la bitácora de desarrollo \cite{bitacora-desarrollo})}
 \label{tab:registro-serie}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -31,7 +31,7 @@ N.º & (ppm) & (\textdegree C) & calc. & (ppm) & (ADC) & US1 & US2 & US3 & US4 &
 
 \section{Ensayo de inmersión del 10 de noviembre de 2026}
 \label{sec:registro-resistivo}
-Se ensayó el sensor resistivo de GPIO3 en cuatro series: primera inmersión, seco, inmersión repetida y media inmersión. Los intervalos se expresan en hora argentina. La inmersión parcial fue observacional. La Tabla~\ref{tab:resistivo-inmersion} resume las series y la Figura~\ref{fig:resistivo-adc} conserva el orden de las lecturas \cite{bitacora-hydrovision,informe-hydrovision-v11}.
+Se ensayó el sensor resistivo de GPIO3 en cuatro series: primera inmersión, seco, inmersión repetida y media inmersión. Los intervalos se expresan en hora argentina. La inmersión parcial fue observacional. La Tabla~\ref{tab:resistivo-inmersion} resume las series y la Figura~\ref{fig:resistivo-adc} conserva el orden de las lecturas \cite{bitacora-hydrovision}.
 
 \begin{table}[H]
 \centering
@@ -50,13 +50,13 @@ Media inmersión & 21:18:26 a 21:18:38 & 7 & 2126 & 2116 a 2138\\
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,keepaspectratio]{anexos/figuras-hydrovision/resistivo-adc.png}
-\caption[Lecturas ADC del sensor resistivo]{Secuencia de muestras del sensor resistivo. La línea discontinua a 1132 cuentas representa el punto medio teórico entre seco e inmersión repetida (Fuente: gráfico del equipo basado en el registro local \cite{informe-hydrovision-v11,bitacora-hydrovision})}
+\caption[Lecturas ADC del sensor resistivo]{Secuencia de muestras del sensor resistivo. La línea discontinua a 1132 cuentas representa el punto medio teórico entre seco e inmersión repetida (Fuente: gráfico del equipo basado en el registro local \cite{bitacora-hydrovision})}
 \label{fig:resistivo-adc}
 \end{figure}
 
 \section{Telemetría Wi-Fi del 11 de noviembre de 2026}
 \label{sec:registro-wifi}
-El archivo local de estado de HydroVision conserva una ventana de 40 reportes por canal entre las 17:55:57 y las 17:57:15, hora argentina. La versión informada es J17 Wi-Fi v3. El intervalo entre el primer y el último reporte fue de 78,1~s y el período medio entre reportes fue de 2,00~s. La Tabla~\ref{tab:registro-wifi} resume la recepción. El borrador del equipo identifica otra ventana, entre 20:22:58 y 20:24:16, cuyos rangos corresponden a esa captura \cite{bitacora-hydrovision,informe-hydrovision-v11}.
+El archivo local de estado de HydroVision conserva una ventana de 40 reportes por canal entre las 17:55:57 y las 17:57:15, hora argentina. La versión informada es J17 Wi-Fi v3. El intervalo entre el primer y el último reporte fue de 78,1~s y el período medio entre reportes fue de 2,00~s. La Tabla~\ref{tab:registro-wifi} resume la recepción. La bitácora de desarrollo identifica otra ventana, entre 20:22:58 y 20:24:16, cuyos rangos corresponden a esa captura \cite{bitacora-hydrovision,bitacora-desarrollo}.
 
 \begin{table}[H]
 \centering
@@ -78,7 +78,7 @@ Nivel resistivo & 0 cuentas ADC. El índice relativo figura ausente\\
 \end{table}
 
 \section{Validación de software y óptica de banco}
-La corrida secuencial descrita en el borrador del equipo registró 149 casos de software: 136 aprobados, ninguno fallido y 13 omitidos. Las omisiones corresponden a pruebas con un corpus fotográfico y su decodificador. Una corrida paralela anterior informó un fallo de conexión HTTP que no se reprodujo en la secuencial \cite{informe-hydrovision-v11}.
+En una copia aislada del código de la revisión 679baa5, durante la noche del 30 de noviembre al 1 de diciembre de 2026, se ejecutó la suite secuencial con Node.js 24.22.3 mediante \texttt{node --test --test-concurrency=1 tests/*.test.js}. De los 149 casos, 136 aprobaron, ninguno falló y 13 se omitieron. Las omisiones corresponden a pruebas con un corpus fotográfico y su decodificador. Una corrida paralela anterior informó un fallo de conexión HTTP que no se reprodujo en la secuencial \cite{hydrovision-documentacion}.
 
 \begin{table}[H]
 \centering
@@ -95,16 +95,16 @@ Mixto & 35\,\% & 34,6\,\% & Seis firmas artificiales\\
 Los patrones sano y amarillo se reprocesaron desde sus imágenes guardadas. La secuencia mixta se utilizó para ajustar la separación de colores. La evaluación con hojas reales, anotaciones independientes e iluminación representativa queda pendiente.
 
 \section{Protocolos de validación pendientes}
-Antes de cada corrida se deben registrar revisión de placa, versión de firmware y aplicación, fecha, montaje, instrumental, condiciones y criterio de aceptación. La Tabla~\ref{tab:protocolos-cierre} adapta los protocolos del borrador al plan de ensayos del Capítulo~8 y al montaje confirmado.
+Antes de cada corrida se deben registrar revisión de placa, versión de firmware y aplicación, fecha, montaje, instrumental, condiciones y criterio de aceptación. La Tabla~\ref{tab:protocolos-cierre} adapta los protocolos propuestos al plan de ensayos del Capítulo~8 y al montaje confirmado.
 
 \begin{table}[H]
 \centering
-\caption[Protocolos propuestos de validación]{Protocolos propuestos y evidencia a conservar (Fuente: elaboración propia a partir del plan de validación y del borrador del equipo \cite{informe-hydrovision-v11})}
+\caption[Protocolos propuestos de validación]{Protocolos propuestos y evidencia a conservar (Fuente: elaboración propia a partir del plan de validación)}
 \label{tab:protocolos-cierre}
 \begin{tabularx}{\textwidth}{@{}lYY@{}}
 \toprule ID & Verificación por ejecutar & Registro esperado\\\midrule
-E-01 / E-02 & Verificar distancias a alturas conocidas. Provocar el contacto y la retirada del agua en el sensor superior. & Distancia y altura de referencia, lecturas inválidas, demora de aviso y restablecimiento.\\
-E-03 & Medir volumen entregado por cada bomba a la altura de trabajo. Como protocolo inicial, repetir tres veces pulsos de 2, 5 y 10~s. & Volumen y dispersión por pulso, caudal estimado, estado eléctrico y respuesta hidráulica.\\
+E-01 / E-02 & Verificar distancias a alturas conocidas. Provocar el contacto y la retirada del agua en el sensor superior y desconectarlo eléctricamente. & Distancia y altura de referencia, lecturas inválidas, demora de aviso y restablecimiento.\\
+E-03 & Medir volumen entregado por cada bomba a la altura de trabajo. Como protocolo inicial, repetir tres veces pulsos de 2, 5 y 10~s. & Volumen y dispersión por pulso, caudal \(q\) y volumen de arranque \(V_0\) del ajuste \(V=q\,t+V_0\), estado eléctrico y respuesta hidráulica.\\
 E-04 & Caracterizar pH y TDS con patrones y cotejar EC con una referencia independiente. & Señal cruda, temperatura, ajuste, error y repetibilidad.\\
 E-05 & Ensayar pérdida de enlace y reconexión. Medir el corte del mando manual con la carga conectada. & Reportes esperados y recibidos, tiempo de corte y recuperación, y eventos perdidos.\\
 E-06 & Evaluar la lógica automática, incluidas lecturas inválidas y protección por nivel bajo con el ultrasónico principal, una vez implementada. & Consigna, lectura, orden, respuesta, tiempo de parada y condición de rearme.\\

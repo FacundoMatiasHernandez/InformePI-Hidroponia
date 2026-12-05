@@ -4,17 +4,17 @@
 \setlength{\intextsep}{19.5pt}
 
 \section{Revisión de la placa y archivos de fabricación}
-La documentación del equipo identifica una revisión de KiCad exportada el 21 de septiembre de 2026 a las 23:44. Describe una placa de \(156{,}50\times124{,}00\)~mm en FR-4 de 1,6~mm, con cobre de 35~\(\mu\)m por cara y orificios sin metalizar. Para ese proceso se tomó como referencia una pista de 12~mil (0,3048~mm). El paquete se informó con siete archivos Gerber y uno Excellon de 173 perforaciones. El diseño separa la alimentación y los grupos de señales alrededor de las dos hileras del módulo ESP32-S3, distanciadas 25,4~mm y cotejadas con una impresión a escala 1:1 \cite{informe-hydrovision-v11}. La Figura~\ref{fig:pcb-cobre} muestra el trazado de cobre de ambas caras.
+La documentación del equipo identifica una revisión de KiCad exportada el 21 de septiembre de 2026 a las 23:44. Describe una placa de \(156{,}50\times124{,}00\)~mm en FR-4 de 1,6~mm, con cobre de 35~\(\mu\)m por cara y orificios sin metalizar. Para ese proceso se tomó como referencia una pista de 12~mil (0,3048~mm). El paquete se informó con siete archivos Gerber y uno Excellon de 173 perforaciones. El diseño separa la alimentación y los grupos de señales alrededor de las dos hileras del módulo ESP32-S3, distanciadas 25,4~mm y cotejadas con una impresión a escala 1:1 \cite{pcb-huerta}. La Figura~\ref{fig:pcb-cobre} muestra el trazado de cobre de ambas caras.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=.44\textheight,keepaspectratio]{anexos/figuras-hydrovision/pcb-cobre.jpg}
-\caption[Capas de cobre de la PCB]{Capas de cobre de la revisión del 21 de septiembre de 2026. La capa inferior se ve desde arriba, sin espejo (Fuente: exportación de KiCad reproducida por el equipo \cite{informe-hydrovision-v11})}
+\caption[Capas de cobre de la PCB]{Capas de cobre de la revisión del 21 de septiembre de 2026. La capa inferior se ve desde arriba, sin espejo (Fuente: exportación de KiCad reproducida por el equipo \cite{pcb-huerta})}
 \label{fig:pcb-cobre}
 \end{figure}
 
 \section{Verificación digital y aceptación del montaje}
-El control de reglas de diseño de esa revisión dejó dos conexiones pendientes previstas para puentes de alambre. La red de 3,3~V \texttt{3V3\_JUMP} se cierra con los puentes 4 y 5 de JP13. La red GPIO10 hacia el DHT11, con los puentes 6 y 7 de JP13. Se informaron 17 avisos por diferencias entre huellas y sus bibliotecas y 16 por filtros de huella. El informe de esa revisión no señaló cortocircuitos ni incumplimientos de separación. Dado que las perforaciones carecen de metalizado, la aceptación física requiere verificar la continuidad de los puentes y de las uniones entre caras. La unidad fotografiada en la Figura~\ref{fig:pcb-montada} presenta la disposición de componentes y puentes descrita en el borrador \cite{informe-hydrovision-v11}.
+El control de reglas de diseño de esa revisión dejó dos conexiones pendientes previstas para puentes de alambre. La red de 3,3~V \texttt{3V3\_JUMP} se cierra con los puentes 4 y 5 de JP13. La red GPIO10 hacia el DHT11, con los puentes 6 y 7 de JP13. Se informaron 17 avisos por diferencias entre huellas y sus bibliotecas y 16 por filtros de huella. El informe de esa revisión no señaló cortocircuitos ni incumplimientos de separación. Dado que las perforaciones carecen de metalizado, la aceptación física requiere verificar la continuidad de los puentes y de las uniones entre caras. La unidad fotografiada en la Figura~\ref{fig:pcb-montada} presenta la disposición de componentes y puentes descrita en los registros de revisión \cite{pcb-huerta}.
 
 \begin{figure}[H]
 \centering
@@ -28,16 +28,16 @@ El control de reglas de diseño de esa revisión dejó dos conexiones pendientes
 \includegraphics[width=\linewidth,height=.235\textheight,keepaspectratio]{anexos/figuras-hydrovision/pcb-cara-2.jpg}\\
 (b) Cara del módulo y los puentes.
 \end{minipage}
-\caption[Vistas de la PCB montada]{Vistas de la unidad fabricada y montada (Fuente: fotografías del equipo \cite{informe-hydrovision-v11})}
+\caption[Vistas de la PCB montada]{Vistas de la unidad fabricada y montada (Fuente: fotografías del equipo \cite{pcb-huerta})}
 \label{fig:pcb-montada}
 \end{figure}
 
 \section{Esquema eléctrico y pinout}
-La Tabla~\ref{tab:pcb-salidas} coteja las salidas de la versión J17 Wi-Fi v3 con la revisión de septiembre. El GPIO42, presente en J16.5, queda fuera de las cuatro salidas de esta versión. Los GPIO llevan las señales de mando de las etapas de potencia \cite{firmware-v3,informe-hydrovision-v11}.
+La Tabla~\ref{tab:pcb-salidas} coteja las salidas de la versión J17 Wi-Fi v3 con la revisión de septiembre. El GPIO42, presente en J16.5, queda fuera de las cuatro salidas de esta versión. Los GPIO llevan las señales de mando de las etapas de potencia \cite{firmware-v3,pcb-huerta}.
 
 \begin{table}[H]
 \centering
-\caption[Salidas de v3 en la PCB]{Salidas de v3 y posición en la revisión de PCB documentada (Fuente: elaboración propia a partir del firmware y del borrador del equipo \cite{firmware-v3,informe-hydrovision-v11})}
+\caption[Salidas de v3 en la PCB]{Salidas de v3 y posición en la revisión de PCB documentada (Fuente: elaboración propia a partir del firmware y de los archivos de la placa \cite{firmware-v3,pcb-huerta})}
 \label{tab:pcb-salidas}
 \begin{tabularx}{\textwidth}{@{}lclY@{}}
 \toprule Salida & GPIO & Lógica activa & Conector de placa\\\midrule

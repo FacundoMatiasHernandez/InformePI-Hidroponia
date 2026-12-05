@@ -12,7 +12,7 @@ La aplicación conserva las últimas 40 muestras por sensor en el histórico rec
 \pendiente{Verificar recuperación tras reinicio e implementar el registro requerido para pruebas de mayor duración.}
 
 \section{Interfaz alertas y accionamiento manual}
-El tablero presenta variables, avisos y mandos por salida, con selección de pulso o modo continuo y una orden de apagado general. La indicación de actividad refleja el estado informado por la ESP32. El movimiento de líquido y el volumen entregado se verifican en el circuito hidráulico. La Figura~\ref{fig:hydrovision-operador} del Anexo~\ref{anexo:api} ilustra el tablero con datos simulados \cite{hydrovision-documentacion,informe-hydrovision-v11}.
+El tablero presenta variables, avisos y mandos por salida, con selección de pulso o modo continuo y una orden de apagado general. La indicación de actividad refleja el estado informado por la ESP32. El movimiento de líquido y el volumen entregado se verifican en el circuito hidráulico. La Figura~\ref{fig:hydrovision-operador} del Anexo~\ref{anexo:api} ilustra el tablero con datos simulados \cite{hydrovision-documentacion}.
 
 \section{Integración de cámara}
 La ESP32-CAM con sensor OV3660 brinda fotos JPEG y video MJPEG a través del servidor. En el perfil óptico de banco se tomaron ráfagas de tres fotos de \(2048\times1536\) píxeles. El navegador analiza la región de interés para estimar fracciones de píxeles amarillos y con marcas. La interpretación depende del foco, la iluminación y el encuadre. Los indicadores describen la apariencia de la escena bajo esas condiciones \cite{hydrovision-documentacion,validacion-vision}.

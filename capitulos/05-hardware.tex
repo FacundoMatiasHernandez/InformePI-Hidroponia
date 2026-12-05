@@ -28,11 +28,11 @@ MH-Z19B & CO₂ ambiente\\
 \bottomrule
 \end{tabularx}
 \end{table}
-El firmware define cinco canales ultrasónicos y los ensayos anteriores usaron esa numeración. La configuración actual del equipo emplea tres HC-SR04, uno por depósito \cite{firmware-v3,informe-hydrovision-v11}.
+El firmware define cinco canales ultrasónicos y los ensayos anteriores usaron esa numeración. La configuración actual del equipo emplea tres HC-SR04, uno por depósito \cite{firmware-v3}.
 \pendiente{Completar la correspondencia entre depósitos y canales, la ubicación de los sensores restantes, el acondicionamiento y el esquema eléctrico.}
 
 \section{Alimentación y protecciones}
-La placa distribuye 5~V, 3,3~V y masa. Durante las comprobaciones en banco se informaron aproximadamente 5,2~V en puertos de la rama de 5~V y 3,3~V en la rama correspondiente. Se trata de verificaciones puntuales de la placa soldada \cite{informe-hydrovision-v11}.
+La placa distribuye 5~V, 3,3~V y masa. Durante las comprobaciones en banco se informaron aproximadamente 5,2~V en puertos de la rama de 5~V y 3,3~V en la rama correspondiente. Se trata de verificaciones puntuales de la placa soldada \cite{bitacora-desarrollo}.
 \pendiente{Documentar fuentes, regulación y protecciones, y medir tensiones y corrientes durante el arranque y la operación de las bombas.}
 
 \section{Bombas y etapas de potencia}
@@ -53,7 +53,7 @@ B-MEZCLA & Recirculación del contenido del depósito principal\\
 \pendiente{Agregar modelo, tensión, caudal, etapa de accionamiento y correspondencia real con cada salida; estos nombres no asignan números de relé.}
 
 \section{Esquemáticos placa y conectores}
-La placa se diseñó en KiCad con dos caras de cobre y perforaciones sin metalizar. Agrupa la alimentación, las interfaces de los sensores y las salidas de mando alrededor del módulo ESP32-S3. El equipo confeccionó una exportación de fabricación en septiembre de 2026 y documentó dos redes que requieren puentes de alambre. La revisión de diseño y las fotografías del montaje figuran en el Anexo~\ref{anexo:pcb} \cite{informe-hydrovision-v11}.
+La placa se diseñó en KiCad con dos caras de cobre y perforaciones sin metalizar. Agrupa la alimentación, las interfaces de los sensores y las salidas de mando alrededor del módulo ESP32-S3. El equipo confeccionó una exportación de fabricación en septiembre de 2026 y documentó dos redes que requieren puentes de alambre. La revisión de diseño y las fotografías del montaje figuran en el Anexo~\ref{anexo:pcb} \cite{pcb-huerta,kicad-docs}.
 
 \section{Montaje y lista de materiales}
 \pendiente{Describir integración mecánica y eléctrica y presentar materiales y costos con fecha de referencia. Conservar fotografías propias y sus pies de figura.}
